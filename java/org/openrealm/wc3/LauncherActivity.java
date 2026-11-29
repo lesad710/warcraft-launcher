@@ -89,14 +89,41 @@ public class LauncherActivity extends Activity {
         }
     }
 
-    private static void copyTree(File source, File target) throws IOException {
+    private static boolean sameContents(File a, File b) throws IOException {
+        if (a.length() != b.length()) return false;
+        final java.security.MessageDigest da, db;
+        try {
+            da = java.security.MessageDigest.getInstance("SHA-256");
+            db = java.security.MessageDigest.getInstance("SHA-256");
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IOException(e);
+        }
+        byte[] buffer = new byte[1 << 20];
+        try (InputStream ia = new java.io.FileInputStream(a); InputStream ib = new java.io.FileInputStream(b)) {
+            int n;
+            while ((n = ia.read(buffer)) != -1) da.update(buffer, 0, n);
+            while ((n = ib.read(buffer)) != -1) db.update(buffer, 0, n);
+        }
+        return java.security.MessageDigest.isEqual(da.digest(), db.digest());
+    }
+
+    /** Moves each private file only after the shared copy is complete and verified. */
+    private static void moveTree(File source, File target) throws IOException {
         if (source.isDirectory()) {
             if (!target.isDirectory() && !target.mkdirs()) throw new IOException("Cannot create " + target);
             String[] children = source.list();
-            if (children != null) for (String child : children) copyTree(new File(source, child), new File(target, child));
+            if (children != null) for (String child : children) moveTree(new File(source, child), new File(target, child));
+            String[] left = source.list();
+            if (left != null && left.length == 0) source.delete();
             return;
         }
-        if (target.exists()) return; /* never overwrite what the user already put in the shared folder */
+        if (target.exists()) {
+            if (!sameContents(source, target)) {
+                throw new IOException("Destination exists and differs: " + target);
+            }
+            if (!source.delete()) throw new IOException("Cannot remove verified source " + source);
+            return;
+        }
         File temp = new File(target.getPath() + ".part");
         try (InputStream input = new java.io.FileInputStream(source); FileOutputStream output = new FileOutputStream(temp)) {
             byte[] buffer = new byte[1 << 20];
@@ -105,6 +132,8 @@ public class LauncherActivity extends Activity {
             output.getFD().sync();
         }
         if (!temp.renameTo(target)) throw new IOException("Cannot install " + target);
+        if (!sameContents(source, target)) throw new IOException("Copied file differs: " + target);
+        if (!source.delete()) throw new IOException("Cannot remove verified source " + source);
     }
 
     private static void deleteTree(File file) {
@@ -123,8 +152,7 @@ public class LauncherActivity extends Activity {
         status.setText("Перенос файлов игры в /sdcard/Warcraft…");
         new Thread(() -> {
             try {
-                copyTree(source, sharedDataDirectory());
-                deleteTree(source);
+                moveTree(source, sharedDataDirectory());
                 runOnUiThread(() -> { busy = false; updateStatus(); });
             } catch (Exception error) { runOnUiThread(() -> failed(error)); }
         }, "Data migration").start();

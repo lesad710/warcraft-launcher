@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
@@ -63,7 +64,8 @@ public final class OfflineServer {
     private volatile Listener listener;
     private volatile Process mysqld, auth, world;
     private volatile Writer worldConsole;
-    private volatile boolean running, busy, stopRequested;
+    private volatile boolean running, stopRequested;
+    private final AtomicBoolean busy = new AtomicBoolean();
     private volatile String lastStatus = "";
 
     private OfflineServer(Context c) {
@@ -76,7 +78,12 @@ public final class OfflineServer {
         return running && world != null && world.isAlive() && worldReady
             && auth != null && auth.isAlive() && portOpen(3724) && portOpen(8085);
     }
-    public boolean isBusy() { return busy; }
+    public boolean isBusy() { return busy.get(); }
+    public boolean hasLiveProcesses() {
+        return (mysqld != null && mysqld.isAlive())
+            || (auth != null && auth.isAlive())
+            || (world != null && world.isAlive());
+    }
     public String lastStatus() { return lastStatus; }
 
     private void say(String s, int permille) {
@@ -119,7 +126,9 @@ public final class OfflineServer {
 
     String lanAddress() {
         String saved = prefs.getString("offline_lan_ip", "");
-        return saved != null && !saved.trim().isEmpty() ? saved.trim() : localIp();
+        String ip = saved != null ? saved.trim() : "";
+        if (ip.matches("(?:[0-9]{1,3}\\.){3}[0-9]{1,3}")) return ip;
+        return localIp();
     }
 
     private static String localIp() {
@@ -403,9 +412,11 @@ public final class OfflineServer {
 
     private void waitFor(java.util.function.BooleanSupplier ok, int seconds, String what, Process p) throws Exception {
         for (int i = 0; i < seconds * 4; i++) {
-            if (ok.getAsBoolean()) return;
             if (stopRequested) throw new Exception("остановлено");
+            // A foreign process may already own the port. Never accept its open
+            // socket as proof that the server we just launched is ready.
             if (p != null && !p.isAlive()) throw new Exception(what + " завершился с кодом " + p.exitValue() + " (см. " + logs() + ")");
+            if (ok.getAsBoolean()) return;
             Thread.sleep(250);
         }
         throw new Exception(what + " не запустился за " + seconds + " с (см. " + logs() + ")");
@@ -603,8 +614,7 @@ public final class OfflineServer {
 
     /** One-time preparation, on a background thread. Returns null or the error. */
     public String prepare(File clientRoot) {
-        if (busy) return "уже идёт";
-        busy = true;
+        if (!busy.compareAndSet(false, true)) return "уже идёт";
         stopRequested = false;
         try {
             if (!installed()) return "в этой сборке нет офлайн-сервера";
@@ -617,7 +627,7 @@ public final class OfflineServer {
             return stopRequested ? "Остановлено. Нажмите «Подготовить», чтобы продолжить." : e.getMessage();
         } finally {
             stopProcesses();
-            busy = false;
+            busy.set(false);
         }
     }
 
@@ -689,6 +699,8 @@ public final class OfflineServer {
         deleteTree(dir);
         dir.mkdirs();
         File zip = new File(dir.getParentFile(), "acore-sql.zip");
+        File part = new File(dir.getParentFile(), "acore-sql.zip.part");
+        deleteTree(part);
         say("База мира: загрузка SQL", 0);
         HttpURLConnection http = (HttpURLConnection) new URL(SQL_URL).openConnection();
         http.setInstanceFollowRedirects(true);
@@ -698,7 +710,7 @@ public final class OfflineServer {
         if (http.getResponseCode() != 200)
             throw new Exception("не удалось скачать базу мира (HTTP " + http.getResponseCode() + "), нужен интернет");
         long total = http.getContentLengthLong(), done = 0, shown = 0;
-        try (InputStream in = http.getInputStream(); OutputStream o = new FileOutputStream(zip)) {
+        try (InputStream in = http.getInputStream(); OutputStream o = new FileOutputStream(part)) {
             byte[] b = new byte[1 << 16];
             int k;
             while ((k = in.read(b)) > 0) {
@@ -711,11 +723,29 @@ public final class OfflineServer {
                         total > 0 ? (int) (done * 1000 / total) : -1);
                 }
             }
+        } finally {
+            http.disconnect();
         }
+        if (total > 0 && done != total) throw new Exception("SQL скачался не полностью: " + done + " из " + total + " байт");
+        if (!part.renameTo(zip)) throw new Exception("не удалось завершить загрузку SQL");
         say("База мира: распаковка", -1);
-        unzip(new FileInputStream(zip), dir, null);
+        try (InputStream in = new FileInputStream(zip)) {
+            unzip(in, dir, null);
+        }
+        if (!hasSql(new File(dir, "base")) || !hasSql(new File(dir, "updates")))
+            throw new Exception("в SQL-архиве нет полного набора base/updates");
         zip.delete();
         new File(dir, ".complete").createNewFile();
+    }
+
+    private static boolean hasSql(File dir) {
+        File[] files = dir.listFiles();
+        if (files == null) return false;
+        for (File f : files) {
+            if (f.isDirectory() && hasSql(f)) return true;
+            if (f.isFile() && f.getName().toLowerCase().endsWith(".sql")) return true;
+        }
+        return false;
     }
 
     /** The address the auth server advertises in SMSG_REALM_LIST: the world IP the client connects to.
@@ -850,9 +880,8 @@ public final class OfflineServer {
     /** Starts the servers for play (a background thread). Null when ready, else the error. */
     public String start() {
         if (isRunning()) return null;
-        if (busy) return "сервер занят (идёт подготовка)";
         if (!prepared()) return "офлайн-сервер не подготовлен";
-        busy = true;
+        if (!busy.compareAndSet(false, true)) return "сервер занят (идёт подготовка)";
         stopRequested = false;
         try {
             ctx.startForegroundService(new Intent(ctx, OfflineService.class));
@@ -875,10 +904,16 @@ public final class OfflineServer {
                     try { Thread.sleep(5000); } catch (InterruptedException e) { return; }
                     if (!running || stopRequested) return;
                     Process w = world;
-                    if (w == null || !w.isAlive() || !worldReady || !portOpen(8085)) {
+                    Process a = auth;
+                    Process m = mysqld;
+                    String failed = null;
+                    if (m == null || !m.isAlive()) failed = "MariaDB";
+                    else if (a == null || !a.isAlive() || !portOpen(3724)) failed = "authserver";
+                    else if (w == null || !w.isAlive() || !worldReady || !portOpen(8085)) failed = "worldserver";
+                    if (failed != null) {
                         running = false;
                         worldReady = false;
-                        say("Мир сервера завершился (см. " + logs() + "/worldserver.out)", -1);
+                        say(failed + " завершился (см. " + logs() + ")", -1);
                         stopProcesses();
                         ctx.stopService(new Intent(ctx, OfflineService.class));
                         return;
@@ -893,7 +928,7 @@ public final class OfflineServer {
             ctx.stopService(new Intent(ctx, OfflineService.class));
             return stopRequested ? "остановлено" : e.getMessage();
         } finally {
-            busy = false;
+            busy.set(false);
         }
     }
 
@@ -934,23 +969,35 @@ public final class OfflineServer {
         say("Сервер остановлен", -1);
     }
 
+    private static void terminate(Process p, long gracefulSeconds) {
+        if (p == null || !p.isAlive()) return;
+        p.destroy();
+        try {
+            if (!p.waitFor(gracefulSeconds, java.util.concurrent.TimeUnit.SECONDS)) {
+                p.destroyForcibly();
+                p.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            p.destroyForcibly();
+        }
+    }
+
     private synchronized void stopProcesses() {
         Process w = world;
         if (w != null && w.isAlive()) {
             command("server shutdown 1");
-            try { if (!w.waitFor(20, java.util.concurrent.TimeUnit.SECONDS)) w.destroy(); } catch (Exception ignored) { }
+            try { w.waitFor(20, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         }
+        terminate(w, 5);
         world = null;
         worldConsole = null;
         worldReady = false;
         Process a = auth;
-        if (a != null) a.destroy();
+        terminate(a, 5);
         auth = null;
         Process m = mysqld;
-        if (m != null && m.isAlive()) {
-            m.destroy();  // SIGTERM: MariaDB flushes and exits cleanly
-            try { if (!m.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) m.destroyForcibly(); } catch (Exception ignored) { }
-        }
+        terminate(m, 60);  // SIGTERM: MariaDB flushes and exits cleanly
         mysqld = null;
     }
 }

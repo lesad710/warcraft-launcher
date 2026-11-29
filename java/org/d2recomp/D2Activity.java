@@ -50,10 +50,10 @@ public class D2Activity extends SDLActivity {
     }
 
     @Override protected void onCreate(Bundle state) {
-        super.onCreate(state);
         GameLog.install(this, "d2");
         args = buildArguments();
         installCrashHandler();
+        super.onCreate(state);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
     }
 

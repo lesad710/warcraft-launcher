@@ -206,20 +206,48 @@ public final class ModStore {
 
     private static void unzip(byte[] data, File dir) throws Exception {
         dir.mkdirs();
-        String root = dir.getCanonicalPath() + File.separator;
-        try (ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(data))) {
-            ZipEntry e;
-            byte[] b = new byte[1 << 16];
-            while ((e = z.getNextEntry()) != null) {
-                File f = new File(dir, e.getName());
-                if (!f.getCanonicalPath().startsWith(root)) continue;
-                if (e.isDirectory()) { f.mkdirs(); continue; }
-                f.getParentFile().mkdirs();
-                try (OutputStream o = new FileOutputStream(f)) {
-                    int n;
-                    while ((n = z.read(b)) > 0) o.write(b, 0, n);
+        File tmp = new File(dir.getParentFile(), ".modstore-" + System.nanoTime());
+        OfflineServer.deleteTree(tmp);
+        tmp.mkdirs();
+        try {
+            String root = tmp.getCanonicalPath() + File.separator;
+            try (ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(data))) {
+                ZipEntry e;
+                byte[] b = new byte[1 << 16];
+                while ((e = z.getNextEntry()) != null) {
+                    File f = new File(tmp, e.getName());
+                    if (!f.getCanonicalPath().startsWith(root)) continue;
+                    if (e.isDirectory()) { f.mkdirs(); continue; }
+                    f.getParentFile().mkdirs();
+                    try (OutputStream o = new FileOutputStream(f)) {
+                        int n;
+                        while ((n = z.read(b)) > 0) o.write(b, 0, n);
+                    }
                 }
             }
+            java.util.List<File> found = new java.util.ArrayList<>();
+            findAddonDirs(tmp, found);
+            if (found.isEmpty()) throw new Exception("в архиве нет папки аддона с .toc");
+            for (File addon : found) {
+                File dst = new File(dir, addon.getName());
+                OfflineServer.deleteTree(dst);
+                if (!addon.renameTo(dst)) throw new Exception("не удалось установить " + addon.getName());
+            }
+        } finally {
+            OfflineServer.deleteTree(tmp);
         }
+    }
+
+    private static void findAddonDirs(File d, java.util.List<File> out) {
+        File[] kids = d.listFiles();
+        if (kids == null) return;
+        for (File k : kids) {
+            if (k.isFile() && k.getName().toLowerCase().endsWith(".toc")
+                    && k.getName().substring(0, k.getName().length() - 4).equalsIgnoreCase(d.getName())) {
+                out.add(d);
+                return;
+            }
+        }
+        for (File k : kids) if (k.isDirectory()) findAddonDirs(k, out);
     }
 }

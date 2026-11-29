@@ -4,7 +4,7 @@
      process so the two SDLs never share native state. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.wowee.launcher" android:versionCode="1" android:versionName="1.0">
-    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="34" />
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="34" />
 
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x00401000" android:required="false" />
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- The launcher installs its own updates (GitHub releases). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -82,6 +84,13 @@
             android:screenOrientation="sensorLandscape"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:preferMinimalPostProcessing="true" />
+        <service android:name="com.wowee.psp.PspSessionService"
+            android:process=":psp"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the light WoW game session alive while in the background" />
+        </service>
 
         <!-- Warcraft III -->
         <activity android:name="org.openrealm.wc3.LauncherActivity"
@@ -93,10 +102,10 @@
             android:exported="false"
             android:screenOrientation="landscape"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" />
-        <!-- Diablo II (recompiled). exported for adb testing; the hub tab starts it normally. -->
+        <!-- Diablo II (recompiled). Only the launcher may start it. -->
         <activity android:name="org.d2recomp.D2Activity"
             android:process=":d2"
-            android:exported="true"
+            android:exported="false"
             android:screenOrientation="sensorLandscape"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" />
         <activity android:name="org.d2recomp.TouchSettingsActivity"

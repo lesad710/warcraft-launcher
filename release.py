@@ -38,17 +38,37 @@ def api(method, url, token, body=None, data=None, ctype="application/json"):
         return e.code, json.loads(e.read() or b"{}")
 
 
+def verify_apk_version(code, name):
+    if not APK.is_file():
+        sys.exit("Blizz4A.apk is missing; build it before releasing")
+    sdk = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk"))
+    aapt2 = sdk / "build-tools/35.0.0/aapt2"
+    badging = subprocess.check_output([str(aapt2), "dump", "badging", str(APK)], text=True)
+    found_code = re.search(r"versionCode='([^']+)'", badging)
+    found_name = re.search(r"versionName='([^']+)'", badging)
+    if not found_code or not found_name or found_code.group(1) != code or found_name.group(1) != name:
+        sys.exit(f"APK version does not match VERSION: expected {code}/{name}, "
+                 f"found {found_code.group(1) if found_code else '?'}/"
+                 f"{found_name.group(1) if found_name else '?'}")
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         sys.exit("GITHUB_TOKEN is not set")
     if "--bump" in sys.argv:
-        code, name = (HERE / "VERSION").read_text().split()[:2]
+        old = (HERE / "VERSION").read_text()
+        code, name = old.split()[:2]
         parts = name.split(".")
         parts[-1] = str(int(parts[-1]) + 1)
         (HERE / "VERSION").write_text(f"{int(code) + 1} {'.'.join(parts)}\n")
-        subprocess.check_call([sys.executable, str(HERE / "build_combo.py")])
+        try:
+            subprocess.check_call([sys.executable, str(HERE / "build_combo.py")])
+        except BaseException:
+            (HERE / "VERSION").write_text(old)
+            raise
     code, name = (HERE / "VERSION").read_text().split()[:2]
+    verify_apk_version(code, name)
 
     st, _ = api("GET", f"https://api.github.com/repos/{REPO}", token)
     if st == 404:
@@ -72,15 +92,18 @@ def main():
         sys.exit(f"{tag} is already released ({r['html_url']}); use --bump")
     notes = (HERE / "PATCHNOTES.md").read_text()
     st, r = api("POST", f"https://api.github.com/repos/{REPO}/releases", token, {
-        "tag_name": tag, "name": f"Версия {name}", "body": notes, "make_latest": "true"})
+        "tag_name": tag, "name": f"Версия {name}", "body": notes, "draft": True, "make_latest": "false"})
     if st >= 300:
         sys.exit(f"could not create the release: {r}")
     upload = r["upload_url"].split("{")[0] + "?name=Blizz4A.apk"
     print(f"uploading {APK.stat().st_size / 1048576:.1f} MB…")
     st, a = api("POST", upload, token, data=APK.read_bytes(), ctype="application/vnd.android.package-archive")
     if st >= 300:
-        sys.exit(f"upload failed: {a}")
-    print("released", r["html_url"])
+        sys.exit(f"upload failed: {a}; draft left at {r['html_url']}")
+    st, published = api("PATCH", r["url"], token, {"draft": False, "make_latest": "true"})
+    if st >= 300:
+        sys.exit(f"could not publish draft: {published}")
+    print("released", published["html_url"])
 
 
 def publish_offline_sql(token):

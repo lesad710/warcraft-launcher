@@ -103,6 +103,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--install", metavar="SERIAL", help="adb install on this device")
     ap.add_argument("--music", action="store_true", help="include WoWee's original music assets")
+    ap.add_argument("--without-offline", action="store_true", help="build without offline server executables")
     args = ap.parse_args()
     java_home = Path(os.environ["JAVA_HOME"])
     out = HERE / "out"
@@ -114,10 +115,13 @@ def main():
 
     # ---- native libraries
     wow_obj = WOW / "android/app/build/intermediates"
+    # All WoWee libraries must come from one release variant. Picking each by
+    # newest mtime could mix debug and release objects from interleaved builds.
+    wow_release = wow_obj / "merged_native_libs/release"
     libs = {
-        "libwowee.so": find_one(wow_obj, "libwowee.so"),
-        "libSDL3.so": find_one(wow_obj, "libSDL3.so"),
-        "libc++_shared.so": find_one(wow_obj, "libc++_shared.so"),
+        "libwowee.so": find_one(wow_release, "libwowee.so"),
+        "libSDL3.so": find_one(wow_release, "libSDL3.so"),
+        "libc++_shared.so": find_one(wow_release, "libc++_shared.so"),
         "libSDL2.so": HERE / "wc3-native/sdl/libSDL2.so",
         "libwowee_extract.so": HERE / "extractor/build/libwowee_extract.so",
         "libwowpsp.so": HERE.parent / "ambernic-port/build-android/libwowpsp.so",
@@ -135,8 +139,11 @@ def main():
     libs["libkilnpython.so"] = kn / "py/kilnpython"
     for so in sorted((kn / "py/jniLibs/arm64-v8a").glob("*.so")):
         libs[so.name] = so
-    for exe, name in OFFLINE_EXES.items():
-        if (OFFLINE / "stage" / exe).is_file():
+    if not args.without_offline:
+        missing = [exe for exe in OFFLINE_EXES if not (OFFLINE / "stage" / exe).is_file()]
+        if missing:
+            raise SystemExit("missing offline executables: " + ", ".join(missing) + " (or pass --without-offline)")
+        for exe, name in OFFLINE_EXES.items():
             libs[name] = OFFLINE / "stage" / exe
     for name, src in libs.items():
         dst = out / "lib" / name
@@ -153,7 +160,7 @@ def main():
     with zipfile.ZipFile(jar, "w") as z:
         for p in sorted((out / "classes").rglob("*.class")):
             z.write(p, p.relative_to(out / "classes"))
-    run(TOOLS / "d8", "--lib", ANDROID_JAR, "--min-api", "30", "--output", out / "dex", jar)
+    run(TOOLS / "d8", "--lib", ANDROID_JAR, "--min-api", "33", "--output", out / "dex", jar)
 
     # ---- resources (WoWee's icons, strings and fullscreen style)
     compiled = out / "res.zip"

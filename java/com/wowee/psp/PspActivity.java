@@ -64,6 +64,12 @@ public class PspActivity extends SDLActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        startForegroundService(new android.content.Intent(this, PspSessionService.class));
+    }
+
+    @Override
     public void setOrientationBis(int w, int h, boolean resizable, String hint) {
         super.setOrientationBis(w, h, resizable, "LandscapeLeft LandscapeRight");
     }
@@ -71,6 +77,7 @@ public class PspActivity extends SDLActivity {
     /** SDL cannot run main() twice in one process. */
     @Override
     protected void onDestroy() {
+        stopService(new android.content.Intent(this, PspSessionService.class));
         super.onDestroy();
         if (isFinishing()) android.os.Process.killProcess(android.os.Process.myPid());
     }

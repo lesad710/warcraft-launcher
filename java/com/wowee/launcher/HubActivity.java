@@ -806,6 +806,10 @@ public class HubActivity extends Activity {
     private void onOfflinePrepare(Page p) {
         OfflineServer srv = OfflineServer.get(this);
         if (srv.isBusy()) { srv.requestStop(); return; }
+        if (srv.hasLiveProcesses()) {
+            alert("Сервер ещё работает", "Остановите офлайн-сервер перед повторной подготовкой.");
+            return;
+        }
         if (!hasAllFilesAccess()) { requestAllFilesAccess(); return; }
         File game = clientDirs(p)[0];
         if (game == null || !new File(game, "Data").isDirectory()) {
@@ -819,11 +823,11 @@ public class HubActivity extends Activity {
                 + "Лаунчер извлечёт данные сервера из вашего клиента и скачает базу мира (~90 МБ), затем зальёт её. "
                 + "Займёт 20–60 минут и около 2 ГБ. Не закрывайте лаунчер, лучше на зарядке.")
             .setPositiveButton("Начать", (d, w) -> {
-                if (again) {
-                    OfflineServer.deleteTree(srv.data());
-                    OfflineServer.deleteTree(srv.dbDir());
-                }
                 new Thread(() -> {
+                    if (again) {
+                        OfflineServer.deleteTree(srv.data());
+                        OfflineServer.deleteTree(srv.dbDir());
+                    }
                     String err = srv.prepare(game);
                     ui.post(() -> {
                         refreshOffline();
@@ -926,6 +930,16 @@ public class HubActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        java.util.ArrayList<String> needed = new java.util.ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 31 && checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            needed.add(android.Manifest.permission.BLUETOOTH_CONNECT);
+        }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            needed.add(android.Manifest.permission.POST_NOTIFICATIONS);
+        }
+        if (!needed.isEmpty()) requestPermissions(needed.toArray(new String[0]), 9301);
         prefs = getSharedPreferences("hub", MODE_PRIVATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().getDecorView().setBackgroundColor(BG);
@@ -1140,6 +1154,11 @@ public class HubActivity extends Activity {
         final Updater.Release r = release;
         if (r == null || updating) return;
         if (prepThread != null) { alert("Идёт подготовка", "Дождитесь конца подготовки данных или остановите её."); return; }
+        OfflineServer server = OfflineServer.get(this);
+        if (server.hasLiveProcesses()) {
+            alert("Сервер ещё работает", "Остановите офлайн-сервер перед обновлением лаунчера.");
+            return;
+        }
         if (!getPackageManager().canRequestPackageInstalls()) {
             alert("Нужно разрешение", "Разрешите лаунчеру устанавливать приложения: так он сможет ставить свои обновления. "
                 + "После этого снова нажмите «Обновить».");
@@ -1351,6 +1370,9 @@ public class HubActivity extends Activity {
                 java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(
                     "https://github.com/diasurgical/devilutionx-assets/releases/download/v2/ru.mpq").openConnection();
                 c.setInstanceFollowRedirects(true);
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(30000);
+                if (c.getResponseCode() != 200) throw new java.io.IOException("HTTP " + c.getResponseCode());
                 long total = c.getContentLengthLong(), done = 0;
                 try (java.io.InputStream in = c.getInputStream(); java.io.OutputStream out = new java.io.FileOutputStream(tmp)) {
                     byte[] buf = new byte[1 << 16];
@@ -1360,7 +1382,10 @@ public class HubActivity extends Activity {
                         final long d = done;
                         ui.post(() -> wait.setMessage("Скачиваю ru.mpq… " + (total > 0 ? d * 100 / total + "%" : d / 1048576 + " МБ")));
                     }
+                } finally {
+                    c.disconnect();
                 }
+                if (total > 0 && done != total) throw new java.io.IOException("загрузка оборвалась: " + done + " из " + total);
                 if (!tmp.renameTo(ruMpq)) err = "не удалось сохранить файл";
             } catch (Exception e) {
                 err = e.getMessage();

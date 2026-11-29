@@ -36,9 +36,9 @@ public class D1Activity extends SDLActivity {
     }
 
     @Override protected void onCreate(Bundle state) {
+        GameLog.install(this, "d1");
         getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
         super.onCreate(state);
-        GameLog.install(this, "d1");
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
     }
 

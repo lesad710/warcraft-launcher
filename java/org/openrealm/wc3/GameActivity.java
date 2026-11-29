@@ -28,8 +28,8 @@ public class GameActivity extends SDLActivity {
     private android.net.wifi.WifiManager.MulticastLock lanLock;
 
     @Override protected void onCreate(Bundle state) {
-        super.onCreate(state);
         GameLog.install(this, "wc3");
+        super.onCreate(state);
         setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         /* SDLActivity builds mLayout around its surface; the user-editable touch
          * buttons sit above it. Smoke/diagnostic launches stay unmodified. */
