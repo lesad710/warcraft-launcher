@@ -31,3 +31,5 @@ wc3-native/sdl/sdl2.pc
 *.log
 *.keystore
 *.jks
+__pycache__/
+*.pyc
