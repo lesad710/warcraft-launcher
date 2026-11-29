@@ -15,6 +15,14 @@ wc3-native/*.so
 wc3-native/cmake_install.cmake
 wc3-native/Makefile
 wc3-native/sdl/Makefile
+wc3-native/CMakeCache.txt
+wc3-native/include/SDL2
+wc3-native/sdl/SDL_config.h.intermediate
+wc3-native/sdl/cmake_install.cmake
+wc3-native/sdl/cmake_uninstall.cmake
+wc3-native/sdl/include-config-*/
+wc3-native/sdl/sdl2-config
+wc3-native/sdl/sdl2.pc
 *.apk
 *.idsig
 *.so
