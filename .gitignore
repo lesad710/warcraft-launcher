@@ -1,0 +1,25 @@
+# Build outputs and proprietary game/runtime binaries
+out/
+deps/
+extractor/build/
+kiln-native/b-*/
+kiln-native/out/
+kiln-native/prefix/
+kiln-native/py/
+kiln-native/stage/
+kiln-native/hosttest/
+wc3-native/CMakeFiles/
+wc3-native/sdl/CMakeFiles/
+wc3-native-x86/
+wc3-native/*.so
+wc3-native/cmake_install.cmake
+wc3-native/Makefile
+wc3-native/sdl/Makefile
+*.apk
+*.idsig
+*.so
+*.a
+*.o
+*.log
+*.keystore
+*.jks

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One APK, one launcher: World of Warcraft (WoWee, Vulkan, SDL3) and Warcraft III
+     (OpenRealm, GLES3, SDL2 renamed to org.libsdl2.app). Each game runs in its own
+     process so the two SDLs never share native state. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.wowee.launcher" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="34" />
+
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x00401000" android:required="false" />
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The launcher installs its own updates (GitHub releases). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Reads the player's WoW MPQs (/sdcard/wow/Data) and Warcraft III archives (/sdcard/Warcraft). -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <application
+        android:label="Blizz4A"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true"
+        android:hasFragileUserData="true"
+        android:requestLegacyExternalStorage="true"
+        android:extractNativeLibs="true">
+
+        <activity android:name="com.wowee.launcher.HubActivity"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.wowee.launcher.SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode" />
+
+        <!-- World of Warcraft -->
+        <activity android:name="com.wowee.client.WoweeActivity"
+            android:process=":wow"
+            android:theme="@style/WoweeFullscreen"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:preferMinimalPostProcessing="true" />
+        <service android:name="com.wowee.client.WoweeSessionService"
+            android:process=":wow"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the game server connection open while the app is in the background" />
+        </service>
+
+        <!-- The offline server (AzerothCore + MariaDB) while a game plays -->
+        <service android:name="com.wowee.launcher.OfflineService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Runs the local game server the player connects to while offline" />
+        </service>
+
+        <!-- World of Warcraft, the light (PSP port) version -->
+        <activity android:name="com.wowee.psp.PspActivity"
+            android:process=":psp"
+            android:theme="@style/WoweeFullscreen"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:preferMinimalPostProcessing="true" />
+
+        <!-- Warcraft III -->
+        <activity android:name="org.openrealm.wc3.LauncherActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode" />
+        <activity android:name="org.openrealm.wc3.GameActivity"
+            android:process=":game"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" />
+        <!-- Diablo II (recompiled). exported for adb testing; the hub tab starts it normally. -->
+        <activity android:name="org.d2recomp.D2Activity"
+            android:process=":d2"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" />
+        <activity android:name="org.d2recomp.TouchSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode" />
+        <!-- Diablo / Hellfire (DevilutionX) on the shared SDL2; the hub tab starts it. -->
+        <activity android:name="org.devilutionx.D1Activity"
+            android:process=":d1"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" />
+    </application>
+</manifest>

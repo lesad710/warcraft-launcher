@@ -1,0 +1,2000 @@
+/home/lesad/project/wow/kiln-out/work/extracted/item/stave_2h_horde_a_01yellow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvp-banner-emblem-1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/suncenter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/moon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/minimapmask.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/sunglare.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/moonglare.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/shanecube.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/moon02glare.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/waterpoop02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/shadowblob.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/moon02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/textures/unitselecttexture.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddreamcanyon/dreamcsand01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddreamcanyon/dreamcgrass03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddreamcanyon/dreamcgrass02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddreamcanyon/dreamcrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockroadbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksscrubbrushbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeakstrolltile.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksgrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeakswebs.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksgravelneedlesbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockroadbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockymudbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksgravelneedlesbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeakswebs_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeakstrolltile_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockymudbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksrockorangebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksscrubbrushbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/auroralight_palegold.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/aerie peaks/aeriepeaksgrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarimossroot01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotaridirt03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarimossroot01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarirock05.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshorerocks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarigrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotargrassgreen.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshoresand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotariplantsalpha01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotardirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotardirtsmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotariplantsalpha01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshoresand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarirock05_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshoresandripple_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotardirtsmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshoresandripple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotargrassgreen_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotardirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshorerocks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotargrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarshoresandwet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotarroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotargrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/durotar/durotaridirt03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/tail_dust3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/snow2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/gradient64ba.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/snow1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/leaf64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/star11b.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/lightning_side.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/red_glow2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/stunwhirl.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/flame02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/gradient64b.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/ribbonblur1b.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/leafbrown.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/snowflake.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/genericglow5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/breath24.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/helm_plate_northrend_d_01gem_particleb.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/zap1_red.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/intellect128_outline.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/rune4b.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/dust1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/green_glow3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/particles/dust3x.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsbaserock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsgrassdark01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsdirt01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsdirtmoss01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsbaserock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsdirtmoss01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsroad01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsdirt01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsgrassdark02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsroad01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsgrassdark02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/wetlands/wetlandsgrassdark01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarwood.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarroots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarwooddarker_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidardarnroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarwooddarker.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarroots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarflower01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarwoodgold.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarflower01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarwoodgold_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidardarnroadnograss_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarleaf_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarwood_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidardarnroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidardarnroadsnow_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarferns_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidardarnroadnograss.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarflower02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarferns.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarflower02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidardarnroadsnow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/kalidar/kalidarroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonrockbrown.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalongrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonbrushalpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonsand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalongrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonrocksalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonrockred_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonrocksalpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonsand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonrockred.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonbrushalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonrockbrown_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stonetalon mts/stonetalonbrush.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/cobrapillartile01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsdirt05.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsgrass2alpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/cobrapillartile02alpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandssand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsdirt05_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsgrass2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsdirtredlighter_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandssandwaves_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsrockred.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsdirtredlighter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/cobrapillartile02alpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsgrass2alpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsrockhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/cobrapillartile01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsrockred_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandssandwaves.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandssand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsrockhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the badlands/badlandsgrass2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsgrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsbrickfloor_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsrubblebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandscityfloor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsbrickfloor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsgrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsgrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandscropbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandscityfloor_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsrubblebase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandsdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/araithihighlands/arathihighlandscropbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassshale.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassweb.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassweb_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassweeds_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassshale_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassweeds.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/deadwind pass/deadwindpassrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamangrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamangrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamangrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamanroadbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamangrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamanroadbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamandirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamanroots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamanroots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamanrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulaman/zulamanrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresand3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoreshader.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresandrocks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoregrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoreroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshorerock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshorebarnacle_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoregrassleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshorerock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresand3_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresandrocks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoremossgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoredirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoredirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoreroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoregrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresandwaves_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshorerocklighter_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoregrassleaf_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshorerocklighter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoremossgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshoresandwaves.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/darkshore/darkshorebarnacle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock01new.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsdirt01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockblue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockcrackhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsdirt02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandschardrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockhighlight02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockcrackhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock03new.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockhighlight01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockhighlight01new.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock02new.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandschardrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockhighlight01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsblack.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsdirt01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockhighlight01new_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandslavarock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsblack_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrockhighlight03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/the blasted lands/blastedlandsrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcropbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcropgreenbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallleafalphatest01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcropburned_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfalldirtbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallrubblebase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandbasewet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfalldirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallgrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsawdust.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallstrawbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallgrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcobblestonebase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandwavebaserotate.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandbasewet_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcobblestonebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcropbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfalloceanfloorbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcropburned.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfalloceanfloorbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallstrawbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallrubblebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/alphawestfallleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallleaftest01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandwavebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/alphawestfallleaf_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallcropgreenbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandgrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/westwood/westfallsandbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararocksmoothdarker.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaradirtlighter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrassleaf_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrocksolidblue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararoad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararoad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrockpurplebarnacle_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararocksmoothdarker_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaraleaf_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachgravel.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaraseaweed_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachgrassgreen.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaramossbase01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararock03darker.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachgravel02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararoots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrockpurplebarnacle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaradirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrassleafdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrockpurple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrassleafdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararocksmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararoots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaraleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaramosaic_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachgravelgrey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararock03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrockpink.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaradirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachgrassbrown.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaramosaicsolid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararocksmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrockpink_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzararock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaramosaiccracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaramosaic.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzarabeachrocksolidblue_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrassleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaraseaweed.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashzara/ashzaragrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisbrick01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithissandhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrocksmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithissanddetail_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithissand01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrockhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrocksmoothdark_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithissanddetail.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithissandhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrockdark.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithissand01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrockdark_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrockhighlight2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrockhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrockhighlight2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrocksmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silithis/silithisrocksmoothdark.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaserock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaserock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaseground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcorrupt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplagueddeadgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep04_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcorruptpurple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedroadbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedmudgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaserock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaserock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplagueddeadgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcorrupt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcracks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcorruptpurple_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbasedirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedroadbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbasedirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaserock04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedmudgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedcreep04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaserock03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandseast/eastplaguedbaseground_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/terrain cube maps/tcb_skyblue_a.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/terrain cube maps/tcb_crystalsong_b.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/terrain cube maps/oilslickenva.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/terrain cube maps/tcb_crystalsong_a.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/razorfen/razorfenrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/razorfen/razorfenrocksplatter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/razorfen/dried mud.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/razorfen/razorfenrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedgrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedroadstone01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthcreep03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthcreep01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthred01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthcreep03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthcreep02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthcreep02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthred01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelands/plaguedearthcreep01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandbloodelfroad2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlanddirtcracklight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlanddirt01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandbones.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandrock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandrockgrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlanddirtcracklight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandsand01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandrockgrass01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandbloodelfroad2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlanddirt02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlanddirt02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandrock02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandbones_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlandsand01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/outland/outlanddirt01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow03ripple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow05scrapebrown_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgeice01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnowcrop_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgepineneedles.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnowcrop.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock08brown.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock07mountain_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock06road2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow04rock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgepineneedles_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgefootprintsalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow05scrapebrown.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow04rock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow01solid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock09browncracks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock09browncracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock08brown_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow01solid_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgeice01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgefootprintsalpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock06road2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgesnow03ripple_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ironforge/ironforgerock07mountain.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacerockblood.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacedirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacegrass01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacedirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacesand01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacesand01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacecracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacedirtfootprints.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacegrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacemudsolid_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacerock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacecracks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacerockhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacerockhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacerock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacemudsolid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacedirtfootprints_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/desolace/desolacerockblood_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcrop2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwooddirt2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassthorns.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwooddirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassbase02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcobblestone2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodmulch.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrockgravel_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcrop.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassbasealpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassbase02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcobblestone2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcrop_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrockgravel.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwooddirt2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcrop2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwooddirtgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcobblestone_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassthorns_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwooddirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwood_grass2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrock2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/08_water01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwooddirtgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodcobblestone.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwood/duskwoodgrassbase04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpineshore_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpineblight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpineroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinecropbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpineblight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinerockgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinecropbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinedirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinegrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinerock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinegrassflowers.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinerock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinerockgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpineshore.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpineroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinegrassflowers_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinegrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/silverpine/silverpinedirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgegrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgegrassdirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgecrop.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgestonehighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgedirtbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgeggrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgerockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgerockroadbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgegrassdirtbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgegrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgerockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgedirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgeggrassbase2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgecrop_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgerockroadbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgedirtblack.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgestonehighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/redridge/redridgeggrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbaserock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassgold.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassdead.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensroad01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrocktermite_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrocklighter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassgoldhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrocktermite02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasedirtlighter_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasebush_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasedirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasedirt02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrocklighter_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasedirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrocktermite02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassgoldhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassdead_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrocktermite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassgrey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasebush.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbaserock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasedirtlighter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensroad01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassgold_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/barrens/barrensbasegrassgrey_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedgrassandorhal.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedmudgrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedgrassandorhal_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedbasedirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedbaserock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedmudgrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedmudgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedmudgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedcorrupt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedbaserock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedgrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplagueddirtrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplagueddirtrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedgrass01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedcorrupt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/plaguelandswest/westplaguedbasedirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungoroplantsalpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungoroplantsalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungoroplants.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungoromossroot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungororock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungorodirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ungoro/ungororock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodroots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodcorruptslimesolid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodcorrupt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodfernsorange2alpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodfernsalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodfernsorange2alpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrootscorrupt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrootscorrupt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrockalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodmossalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodcorruptslime.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrocksmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/greencracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodashfernsdarkeralpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodroots2alpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodferns.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwooddirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodferns_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrootsalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrockcracked_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/glowgreenfade32.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodcorrupt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrockcracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrocksmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodmossorange.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwooddirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodroots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodrock03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/felwood/felwoodmoss.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsspirelava01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsspirerock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsashhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslava01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsbrick01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslava01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslava03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsspireroad01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslava02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsash01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppscharcoal01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppscharcoal01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslavatest.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrockhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslava03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslavatest02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsspireroad01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsashcracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsbrick01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsashcracks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslavatest03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrocklava.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock04_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslavatest02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsash01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppsrock03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/burningstepps/burningsteppslavatest03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynntreedirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockbasetest2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrock2basealpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockgranite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynngrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbasetest02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockbasetest.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtmud.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonebasealpha01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbase2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonedock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonerock2alpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtmud03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockbasetest2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynngrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynngrassshadow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbasetest01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbase2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncrop92_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnflowerbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonedarker.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtmud02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonedockdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrivermudbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonedockdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtmud04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockgravel.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonebase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynndirtbasetest03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynngrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonedock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonerock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncrop92.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrock2base.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrockgravel_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonerockalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnflowerbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncobblestonebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynnrock2base_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/elwynn/elwynncrop.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringsnowsolid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringicesnowalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringiceglacier2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringsnowsolid_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/greenslime_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringgreencracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringrocksnow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringrocksnow_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringiceglacier_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringicesmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringiceglacier2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringfootprints.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringgreencracks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringsnowripple_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringfootprints_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringsnowripple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringicesmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringicecracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringicesnowalpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/greenslime.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringiceglacier.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringicecracked_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringice.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/winterspring grove/winterspringice_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanariscracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarisrockbase01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanariscrackedground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandbase01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarispurplebug02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandbase02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarispurplebug03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandbase01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanariscrackedground_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarisrockbase01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarispurplebug03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarisrockbaseburn_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandbase03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarisrockbaseburn.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandbase03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarisdirtfootprint.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandstones.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarispurplebug02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarispurplebug01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandstones_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarissandbase02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarispurplebug01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tanaris/tanarisdirtfootprint_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass04_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamforestmoss.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamsand02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamforestmoss_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamforestlightgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamsand02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamsand01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamrock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamgrass02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamforestcreep.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamforestpath.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamsand01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamforestdarkgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/emeralddream/dreamrock02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrockhighlight02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesdirt02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrockblue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesdirt02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlessaltflats_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrockhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlessaltflats.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlessaltflats2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlessaltflats2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesdirt03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlessaltflats3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlessaltflats3_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrockhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/thousandneedles/thousandneedlesrockhighlight02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalgrassleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/alphahyjalroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalflowerbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjaldirtrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/alphahyjalgrassleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalrocksmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjaldirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalgrasslowcolor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalrockcracked_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalrocksmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalflowerbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjaldirtrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalrockcracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/alphahyjalrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalrootsalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/hyjalgrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/hyjal/alphahyjalroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleshore_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleferns_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleferns.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalerock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalerockcracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalegreencrack.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalemossbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaledirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalegrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalerockcracked_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalegrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/alpha3ashenvaleroots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaledirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalerocksmooth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleroots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalegreencrack_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleroots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/alpha3ashenvaleroots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalerocksmooth_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalemossbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvaleshore.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalerock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalesand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/ashenvale/ashenvalesand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubrock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubvines.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubroad01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubdirt01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubvines_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubferns_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubdirt01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubferns.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/zulgurub/zulgurubroad01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladedirtnograss.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladesparkle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladerockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladerockgranite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladerivermudbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/alphamoongladerock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladedirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladerockcracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladegrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladerock2base.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladerootsalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladegrassleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/alphamoongladeroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/moonglade/moongladeflowerbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradcobblestone.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradrocksalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaraddirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradrock2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradrockgravelalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradsand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaraddirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tol barad/tolbaradrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsstoneroad07_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsdirt03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsdirt02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark05.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsstoneroad07.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsroot02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark05_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark07.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsdirt02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsroot01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsmuckdark02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/swamp of sorrows/swampsorrowsrock02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfalldirtrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallshore.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallshore_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallstoneroad01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfalldirtrock02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallrockymudgrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallrockymudgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfalldirtrock07.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallgrass02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallstoneroad01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfalldirtrock07_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallgrass01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallgrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallrockymudgrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/tirisfall/tirisfallrockymudgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasedirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebaserockholes_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgoreroad01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgoreroad01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorecrackeddirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasebush.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorerocksolid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasegrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorealphacracks_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasebush_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorecrackeddirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorerocksolidhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorerocksolidhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorealphacracks.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasedirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasegrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasegrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebaserockholes.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorerocksolid_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebaserock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebasegrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/mullgore/mullgorebaserock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwaterrock02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassb.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltbase_a_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwaterrock02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwaterrock03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_cobblestone_grass_a_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_orc_floor_02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassa_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassd.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdebris_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdark_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_oilslicka_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/yellow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_oilslickb.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/black.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_orc_floor_02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwatergrass01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/charcoal.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobalthilghlite_a_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassc_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_cobblestone_a_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_sandpebblya.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_oilslicka.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassa.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobalthilghlite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_cobblestone_grass_a.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwatergrass02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_cobblestone_b_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_orc_floor_01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_cobblestone_b.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdebris.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassb_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_rock_a.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/burgundy_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdirt_a_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwaterrock01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/waterblue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwaterrock01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_oilslickb_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_orc_floor_03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/burgundy.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/blue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/red.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobalt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/tgatest.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassd_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/green.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobalthilghlite_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/checkersalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobalt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_orc_floor_03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_orc_floor_01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/caustictest.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdark.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwatergrass01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwatergrass02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/checkers.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/black_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_rock_a_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/bg_cobaltdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_cobblestone_a.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_grassc.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/icb_sandpebblya_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/caustictest02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/generic/underwaterrock03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasrockred_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasbrushroots_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralassand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasdirtcol.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasbrushroots.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasrockbrown_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasrocksground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralassand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasgrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasbrush.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasbrush_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasbrushcol.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasbrushcol_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasrockbrown.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasdirtcol_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasgrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/feralas/feralasrocksground_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/alphastranglethorngrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornrock05.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornplants01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethorngrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/alphastranglethorngrass_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornmossroot01alpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethorncobblestoneroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethorndirt03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornmossroot01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornplantsalpha01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornplants01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethorngrass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethorndirt03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornmossroot01alpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornrockcracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornmossrootdirt01_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethorncobblestoneroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornmossrootdirt01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornrock05_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornplantsalpha01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornmossroot01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/stranglethorn/stranglethornrockcracked_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrassbase2_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrubblebase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/yellowflower02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlightwhite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrubblebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracthorns.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteraccropbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/yellowflower01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockhighlight_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracpineneedles.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracdirtbase02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockshorebase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockroadbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlight03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracdirtbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlight02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracleaf03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracweeds.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracleaf02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlight03_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrassbase3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockroadbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracdirtbase02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrassdirt01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrassbase2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracleaf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracgrasshighlight02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteraccropbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracdirtbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/alteracmtns/alteracrockhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanrockbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanbrickroadbasealpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanrockbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodandirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanscrubbrushbase02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanscrubbrushbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangraveldirtalpha_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanrockymudbase02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangravel.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodandirt02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanbrickroadbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanstrawbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanrockymudbase02_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanmud.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanscrubbrushbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangrassbase02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanmud_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangrassbase_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangraveldirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanrockymudbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangrassbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangraveldirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodandirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodangraveldirtalpha.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/loch modan/lochmodanbrickroadbase.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowcobblestone01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowvines.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowrock.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowdirt.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowrockcracked_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowdirt_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowgravel01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowmoss.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowrocklighter.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowsand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowrock_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowbrush_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowrocklighter_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowmoss_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowstoneroad_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowrockcracked.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowstoneroad.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowbrickfloor_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowbrickfloor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowvines_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowsand_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowbrush.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowmuck_s.blp
+/home/lesad/project/wow/kiln-out/work/extracted/tileset/duskwallow marsh/duskwallowmuck.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-flash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-sparkred.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-small-shield.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-spark.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-flash-small.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-border-small.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-arena-shield.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/castingbar/ui-castingbar-small-focusshield.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/spellschoolicon5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-honor-bottomleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skillspageup-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-ammoslot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-itemintobag.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-reputationbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-honor-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-itembutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-general-bottomright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-general-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skillspagedown-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-resistanceicons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-general-bottomleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-honor-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-button-pushed.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-leaveitem-transparent.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/skillframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/spellschoolicon3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skillspagedown-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-reputationlines.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/spellschoolicon7.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skillspagedown-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-tab-highlight-yellow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-reputation-detailbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-general-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skillspageup-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-leaveitem-opaque.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/skillframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-classskillstab-l1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/spellschoolicon4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-flyout.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/spellschoolicon2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-classskillstab-r2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-reputationwatchbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-collapsed.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-charactertab-r2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-equipmentmanager-toggle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-charactertab-bottomright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skills-barborderhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-activetab.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-charactertab-l1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/spellschoolicon6.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skills-bar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-flyoutbutton.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-honor-bottomright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-equipmentmanager-toggle-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-undo.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-charactertab-r1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-statbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-classskillstab-l2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-tab-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skills-barborder.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-classskillstab-r1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-charactertab-bottomleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-reputationbar-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-scrollbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-title-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-charactertab-l2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-gearmanager-button.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-skillspageup-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/paperdollinfoframe/ui-character-inactivetab.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmapsmall-left.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom4-full.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-world-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questpoi-numbericons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skull_64green.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-questicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questpoi-iconglow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-top3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/dash_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmapsmall-right.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/glowskull_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-top4-full.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom2-blank.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skull_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/worldmappartyicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/gear_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skull_64blue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/glowskull_64green.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom3-blank.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom3-full.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/worldmapplayericon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questblob-inside-blue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skull_64red.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/questionmark_gold_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-top3-full.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/gear_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/chatbubble_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questpoi-highlightbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/x_mark_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/3dskull_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skullgear_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/x_mark_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/dash_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skullgear_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skull_64purple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/glowskull_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/questionmark_gold_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-top2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/glowskull_64purple.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questblob-inside-red.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-top1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questpoi-selectionbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questblob-outside-white.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-middle4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/3dskull_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/glowskull_64red.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questblob-inside.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-middle2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/worldmap-magnifyingglass.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/questpoiglow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/treasurechest_64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/chatbubble_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-top4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-bottom1-full.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/glowskull_64blue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/worldmap-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-middle1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/skull_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-questblob-outside.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/treasurechest_64grey.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldmap/ui-worldmap-middle3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/petstableframe/ui-petstable-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/petstableframe/ui-petstable-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/petstableframe/ui-petstable-bottomright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/petstableframe/ui-petstable-bottomleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-queuefromanywhere-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefieldminimap-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/battleground-horde.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-worldmap1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-worldmap2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-queuefromanywhere-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/battleground-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/battlefieldframe/ui-battlefield-bar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/selectioncircle/selection_selectiona.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/arenaenemyframe/ui-arena-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/arenaenemyframe/ui-arenatargetingframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tradeframe/ui-tradeframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tradeframe/ui-tradeframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tradeframe/ui-tradeframe-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tradeframe/ui-tradeframe-enchanticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tradeframe/ui-tradeframe-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tradeframe/ui-tradeframe-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneybutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneyframe2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-coppericon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/arrow-left-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-goldicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneyframe-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/arrow-left-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-silvericon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneyicons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/arrow-left-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/arrow-right-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/arrow-right-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneybutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneybutton-hilight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/ui-moneyframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/moneyframe/arrow-right-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialog-icon-alertother.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-gold-dragon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-gold-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-background-dark.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialog-icon-alertnew.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-corner.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/dialogalerticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-gold-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-gold-corner.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-header.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-divider.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/dialogframe/ui-dialogbox-gold-header.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/lootframe/lootpanel-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/lootframe/fishingloot-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/lootframe/ui-lootpanel.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-bid-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/auctionhousedressupframe-top.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-browse-bot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-bid-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/buyouticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionitemnameframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-browse-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionpost-endcaps.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-bid-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-browse-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-auction-top.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-auction-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionpost-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-auction-bot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/auctionhousedressupframe-bottom.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-bid-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-bid-bot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionpost-middle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-auction-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-browse-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-filterbg.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-auction-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-itemslot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/auctionhousedressupframe-corner.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-browse-top.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-browse-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-filterlines.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-auction-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/auctionframe/ui-auctionframe-bid-top.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-endcap-organic-bottle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-exit-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-trim-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-pitch-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-exit-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicle-frame-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-fueltank.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-pitch-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-pitchdown-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-partyframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/reticle2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-endcap-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/vehicleseats.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-raid-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicle-frame-border-organic.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/reticle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-endcap-organic.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicle-frame.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicle-frame-organic.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-partyframe-organic.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/vehicle_target_base_01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-button-pitchdown-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicle-frame-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-endcap.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/arrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/vehicles/ui-vehicles-elements-organic.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/inventoryitems/wowunknownitem01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/inventoryitems/noart.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/bindergossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/activequesticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/tabardgossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/unlearngossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/vendorgossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/availablequesticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/battlemastergossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/petitiongossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/dailyactivequesticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/dailyquesticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/trainergossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/taxigossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/gossipgossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/bankergossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/incompletequesticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gossipframe/healergossipicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-lootcorpse.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-food03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-lootcursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-dudefull.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-bag02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-fatiguebar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-help-frame-popup.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-equipitem.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-onuseitem.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-questgiver.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-bag03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/tutorialframebackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-repaircursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-looteditem.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-drink02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-flightmaster.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-breathbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-flightcursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-levelup.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-attackcursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-spell01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorial-frame.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/tutorialframe-questionmark.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-questcompletecursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-drink01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-fullbackpack.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-help-frame-main.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-spell02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-dudeparty.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-calloutglow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-spell03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-bag.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-drink03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-threat.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-glovecursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-dudehealth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-food01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-shoot01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-logo.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-help-portrait.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-help-alert.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-trainercursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-spiritrez.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-elite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/tutorialframeborder.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-shoot02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-thedude.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-questcursor.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-food02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-shoot03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-questcomplete.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-hearthstone.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/tutorialframealert.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-questgray.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-enemyhealth.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/tutorialframe/ui-tutorialframe-spellbook.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/hordeflag.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-flagcapture0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/allianceflagflash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-top.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-graveyarddefend1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/hordeicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-graveyarddefend0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstate-capturebar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/alliancetower.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-minecapture1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/icons-classes.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-minecapture0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/skullbones.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-bot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatescoreframe-bottomleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatescoreframe-bottomright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-towercapture0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatescoreframe-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-topbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscore-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-flagreturn0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatescoreframe-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/neutraltower.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-graveyardcapture0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-flagreturn1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-towerdefend1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/combatswords.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-towerdefend0.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-towercapture1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/combatswordsflash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/hordeflagflash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-graveyardcapture1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/worldstatefinalscoreframe-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/hordetower.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-flagcapture1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/allianceicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/allianceflag.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/dreadlordicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/worldstateframe/columnicon-flagcapture2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/cancelbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-characternightelf-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-sliderbar-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-radiobutton.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-pass-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-talents-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-hilight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-silver-button-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-checkbox-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-spellbook-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-rotationright-button-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-glow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-attributebutton-encourage-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/arrow-up-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-coin-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-autocastableoverlay.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-quickslot-depress.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-guildbutton-motd-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-sortarrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-hidebutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-rotationleft-button-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-dice-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-smallerbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-questhidebutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-common-mousehilight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-multicheck-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/iconborder-glowring.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-world-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-debuff-overlays.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-sliderbar-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-button-borders2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-dialogbox-button-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-minusbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-minimizebutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-plusbutton-hilight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-passivehighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-minusbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-guildbutton-publicnote-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-biggerbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-de-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-achievement-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-sliderbar-button-vertical.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/yelloworange64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrollupbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrolldownbutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-dialogbox-button-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-world-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-button-keyring-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-listbox-highlight2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-plusbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/bluegrad64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-socials-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-hidebutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-quickslot2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-characternightelf-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-lfg-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/arrow-down-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-rotationleft-button-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-biggerbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-totembar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-silver-button-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrolldownbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-abilities-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/buttonhilight-squarequickslot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrollupbutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/cancelbutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-button-keyring.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-de-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrollupbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-achievement-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-abilities-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/oldbuttonhilight-square.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-quest-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-checkbox-check.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-lfg-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrolldownbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/arrow-down-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-dice-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbuttoncharacter-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-pass-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-quest-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-minusbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrolldownbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-abilities-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-minimizebutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/checkbuttonglow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-debuff-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/cancelbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/buffconsolidation.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-smallerbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-emptyslot-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-emptyslot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-plusbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-help-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-spellbook-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-minimizebutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-silver-button-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/arrow-up-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-checkbox-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-button-outline.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-mainmenu-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-achievement-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-bug-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-guildbutton-officernote-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-bug-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-checkbox-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-listbox-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-guildbutton-officernote-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-de-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/buttonhilight-square.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-coin-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-paidcharactercustomization-button.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-highlight2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-spellbookicon-prevpage-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-collapsebutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-button-overlay.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-mainmenu-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-pass-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/button-backpack-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-expandbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-spellbookicon-nextpage-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-attributebutton-encourage-hilight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-lfg-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-pagebutton-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/spell-reset.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-rotationright-button-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-dialogbox-button-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-expandbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/greengrad64.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-plusminus-buttons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-characternightelf-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-dialogbox-button-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-guildbutton-motd-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-checkbox-swordcheck.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-spellbookicon-prevpage-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-tempenchant-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-emptyslot-white.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/glowstar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-dice-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/arrow-down-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-quickslot.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-knob.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-quest-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-plusbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-spellbookicon-nextpage-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-colorpicker-buttons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-minimizebutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-mainmenu-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-socials-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-sliderbar-button-horizontal.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbuttoncharacter-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-talents-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-scrollbar-scrollupbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-collapsebutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-checkbox-check-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-button-borders.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-world-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-button-disabled-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-talents-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-attributebutton-encourage-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-quickslotred.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-questhidebutton.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-spellbookicon-nextpage-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-slot-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-spellbook-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-collapsebutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/white8x8.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-attributebutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-expandbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-passiveoverlay.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/gradblue.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/arrow-up-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-biggerbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/buttonhilight-round.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-actionbutton-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-grouploot-coin-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-smallerbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/checkbuttonhilight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-multicheck-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-guildbutton-publicnote-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-help-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-socials-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-spellbookicon-prevpage-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-panel-hidebutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-button-keyring-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/buttons/ui-microbutton-help-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/minimaparrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoomoutbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-dungeondifficulty-button.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/compassring.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/rotating-minimaparrow-glow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/poiicons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttonup-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/movierecordingicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/rotating-minimapcorpsearrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoomoutbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-tod-indicator.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoomoutbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoombutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/partyraidblips.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttondown-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/compassnorthtag.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-ping-rotate.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/vehicle-air-horde.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttonup-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttonup-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttondown-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/rotating-minimapgrouparrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoominbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-ping-center.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoominbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-zoominbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/humanuitile-timeindicator.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-ping-expand.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/vehicle-air-unoccupied.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/vehicle-ground-unoccupied.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/vehicle-air-occupied.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/vehicle-air-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/tooltipbackdrop-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttondown-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttonup-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/ui-minimap-minimizebuttondown-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/vehicle-ground-occupied.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/rotating-minimapguidearrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/rotating-minimaparrow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/objecticons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/minimap-trackingborder.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/minimap/tooltipbackdrop.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/gmchatframe/ui-gmstatusframe-pulse.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/globeicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/timerbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/clockbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/clockborder.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/pausebutton.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/clockglow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/timemanager/resetbutton.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprankhorde.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank05.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank15.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank02.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank12.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank04.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank07.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank03.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank06.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank10.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank14.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank01.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank08.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank13.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprankalliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank09.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvprankbadges/pvprank11.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questgreeting-botright-blank.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questmap_button.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-empty-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-topright-buttons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questgreeting-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlogdualpane-left.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-bulletpoint.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-botleft-buttons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-empty-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlogsorttab-right.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlogdualpane-right.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-textbackground-backdrop.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-botright-buttons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questitemhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questgreeting-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-empty-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-bookicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-botleftpatch.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questitemnameframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlog-empty-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questgreeting-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questgreeting-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-botrightpatch.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlogsorttab-middle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlogsorttab-left.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-textbackground-backdropbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questtitlehighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questtracker-mapbutton.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-quest-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questlogtitlehighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-horizontalbreak.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/questframe/ui-questdetails-topleft-buttons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-smalltargetingframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-pvp-ffa.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-skull.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_8.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-stealable.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-plusmob.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-focusframe-large-flash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-rare-elite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-pvp-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-barfill.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-focusframe-large.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_6.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetoftargetframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-sheep.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-vehicles-button-pitchdown-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-seal.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-unitframe-boss.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-vehicles-partyframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-attackbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-raremob.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-smalltargetingframe-nomana.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-focustargetingframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-elite.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-flash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-vehicles-raid-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-partyframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-partyframe-flash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-unitframe-boss-flash.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-pvp-horde.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/barfill2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-player-attackstatus.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-nomana.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/targetdead.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/numericthreatborder.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-raidtargetingicon_7.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-levelbackground.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-classes-circles.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-vehicles-button-pitchdown-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-statusbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/targetingframe/ui-targetingframe-rare.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendslist-small-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-closebutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-friendonlineicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-toasticons.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframemute-botleft-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-ignoreframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/statusicon-offline.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-botleft-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/plusmanz-characterbg.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-background.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-ignoreframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ignoreframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/friendsframescrollicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/battlenet-sc2icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-highlightbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ignoreframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-searchboxbg-left.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-note.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-flair.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframethree-botright-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-searchboxbg-mid.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-border.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframetab-inactivetab.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-topright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/plusmanz-plusmanz.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/pendingfriendnamebg-new.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/informationicon-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-friendrequesticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-closebutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/statusicon-away.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/whoframe-columntabs.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/plusmanz-horde.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-channelframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframemute-botright-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/guildframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/pendingfriendglow.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/clearbroadcasticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/broadcasticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/informationicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/statusicon-dnd.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-buttonspatch.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-channelframe-titlebar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/blockcommunicationsicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/reportspamicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-botright-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/guildframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendslist-large-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-searchboxbg-right.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/battlenet-wowicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-topleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-guildmember-patch.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-topleft-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-closebutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/plusmanz-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframetab.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-channelframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/pendingfriendnamebg.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-topright-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/statusicon-online.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-channelframe-verticalbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/whoframe-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/plusmanz-battlenetbg.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-link.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendslist-small-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendslist-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframethree-botleft-bnet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-pending-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-broadcasticon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/whoframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-pending-botright.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-onlinedivider.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendsframe-botleft.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/plusmanz-battlenet.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-toast-chatinviteicon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/friendsframe/ui-friendslist-large-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/shapeshiftbar/shapeshiftbarends.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/shapeshiftbar/shapeshiftbarmiddle.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/shapeshiftbar/shapeshiftbar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/spellshadow/spell-shadow-acceptable.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/spellshadow/spell-shadow-unacceptable.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-up-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-exhaustionticknormal.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-exhaustiontickhighlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-endcap-dwarf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-keyring.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-disabled-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-endcap-human.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-highlight-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-performancebar.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-down.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-down-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-human.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-down-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-up-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-disabled.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-disabled-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrollupbutton-highlight-old.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenu-scrolldownbutton-up.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-dwarf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-nightelf.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/mainmenubar/ui-mainmenubar-maxlevel.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/ui-character-pvp.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3-border-2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-arathibasin.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/ui-character-pvp-elements.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-alteracvalley.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5-border-6.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3-border-4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-strandoftheancients.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5-border-3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvprandombg.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2-border-6.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2-border-5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbanner.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2-border-3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-7.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3-border-3.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-currency-alliance.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3-border-1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-isleofconquest.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2-border-2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5-border-4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5-border-2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/ui-character-pvp-highlight.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpemblem.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-eyeofthestorm.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5-border-1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-warsonggulch.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-5-border-5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2-border-4.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3-border-6.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbannerborder.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-arenapoints-icon.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-2.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-currency-horde.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-emblem-6.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-2-border-1.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvp-banner-3-border-5.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pvpframe/pvpbg-wintergrasp.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11482_crystals_mini_west.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_nightdragon_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_blasted_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/linken_sepia_256px.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/14679_tirion_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11482_crystals_north.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_bldbank_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11482_crystals_mini_east.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/21037_crudemap_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/9330_gammerita_color_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11482_crystals_east.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/9330_gammerita_sepia_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_blackrock_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_ungoro_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11482_crystals_mini_north.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/24475_gordawg_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_windblossom_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11733_whipper_256.blp
+/home/lesad/project/wow/kiln-out/work/extracted/interface/pictures/11482_crystals_west.blp
