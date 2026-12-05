@@ -79,9 +79,12 @@ public final class DebugLog {
              java.util.zip.ZipOutputStream zip = new java.util.zip.ZipOutputStream(raw)) {
             StringBuilder h = new StringBuilder();
             h.append("=== device\n")
-             .append("model: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n')
-             .append("soc: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n')
-             .append("hardware: ").append(Build.HARDWARE).append(" board: ").append(Build.BOARD).append('\n')
+             .append("model: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
+            if (Build.VERSION.SDK_INT >= 31)
+                h.append("soc: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n');
+            else
+                h.append("soc: -\n");
+            h.append("hardware: ").append(Build.HARDWARE).append(" board: ").append(Build.BOARD).append('\n')
              .append("android: ").append(Build.VERSION.RELEASE).append(" (sdk ").append(Build.VERSION.SDK_INT).append(")\n")
              .append("build: ").append(Build.FINGERPRINT).append('\n')
              .append("abis: ").append(String.join(",", Build.SUPPORTED_ABIS)).append('\n')

@@ -79,16 +79,27 @@ def make_offline_runtime(out: Path) -> Path:
     """MariaDB's share files and system-table bootstrap, the server configs' templates
     (unpacked by the launcher into files/offline/runtime)."""
     st = OFFLINE / "stage"
-    ac = OFFLINE / "src/ac-bots"  # the bots-compatible core's configs match its worldserver
+    ac = OFFLINE / "src/ac-repack"  # the repack build's core, when present
+    if not ac.is_dir():
+        ac = OFFLINE / "src/ac-bots"
+    repack_conf = st / "repack-conf"
     dst = out / "offline-runtime.zip"
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted((st / "db").rglob("*")):
             if f.is_file():
                 z.write(f, f"db/{f.relative_to(st / 'db').as_posix()}")
-        z.write(ac / "src/server/apps/authserver/authserver.conf.dist", "conf/authserver.conf.dist")
-        z.write(ac / "src/server/apps/worldserver/worldserver.conf.dist", "conf/worldserver.conf.dist")
+        auth_conf = repack_conf / "authserver.conf"
+        world_conf = repack_conf / "worldserver.conf"
+        if not auth_conf.is_file():
+            auth_conf = ac / "src/server/apps/authserver/authserver.conf.dist"
+        if not world_conf.is_file():
+            world_conf = ac / "src/server/apps/worldserver/worldserver.conf.dist"
+        z.write(auth_conf, "conf/authserver.conf.dist")
+        z.write(world_conf, "conf/worldserver.conf.dist")
         # mod-playerbots: config template and the one-shot SQL bundle for its own database
-        bots = OFFLINE / "src/ac-bots/modules/mod-playerbots"
+        bots = ac / "modules/mod-playerbots"
+        if not bots.is_dir():
+            bots = OFFLINE / "src/ac-bots/modules/mod-playerbots"
         if (bots / "conf/playerbots.conf.dist").is_file():
             z.write(bots / "conf/playerbots.conf.dist", "conf/playerbots.conf.dist")
         if (st / "bots-setup.sql").is_file():
@@ -160,7 +171,7 @@ def main():
     with zipfile.ZipFile(jar, "w") as z:
         for p in sorted((out / "classes").rglob("*.class")):
             z.write(p, p.relative_to(out / "classes"))
-    run(TOOLS / "d8", "--lib", ANDROID_JAR, "--min-api", "33", "--output", out / "dex", jar)
+    run(TOOLS / "d8", "--lib", ANDROID_JAR, "--min-api", "30", "--output", out / "dex", jar)
 
     # ---- resources (WoWee's icons, strings and fullscreen style)
     compiled = out / "res.zip"

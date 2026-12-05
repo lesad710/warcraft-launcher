@@ -108,6 +108,9 @@ public class GameActivity extends SDLActivity {
             /* Loading must wait for the player's acknowledgement: with 0 the first touch after a chapter
              * change is swallowed by the world instead of confirming loading (black screen / dead touch). */
             "+set", "cl_loading_wait", "1", "+set", "sv_wait_for_begin", "1",
+            /* TEMP: log one line per tap decision into logcat so the launcher's log zip
+             * shows why a tap became left/right; remove after the phone report is fixed. */
+            "+set", "cl_touch_debug", "1",
             /* The original 4:3 HUD centred on the widescreen, as it was before the UI experiment. */
             "+set", "ui_canvas_policy", "3"));
         if (smoke) {
@@ -129,9 +132,20 @@ public class GameActivity extends SDLActivity {
                 com.wowee.launcher.DebugLog.clearCaptures(files);
             }
         }
+        /* Launcher graphics dialog: 3D render scale (100/125/150/75/67) and the
+         * interactive camera maximum. 0 means "leave the engine config alone". */
+        int renderScale = intent.getIntExtra("render_scale", 0);
+        if (renderScale >= 50 && renderScale <= 200)
+            args.addAll(Arrays.asList("+set", "r_render_scale", Integer.toString(renderScale)));
+        int zoomMax = intent.getIntExtra("zoom_max", 0);
+        if (zoomMax >= 1000 && zoomMax <= 7000)
+            args.addAll(Arrays.asList("+set", "wc3_camera_max_distance", Integer.toString(zoomMax)));
         int frames = intent.getIntExtra("frames", 0);
         String map = intent.getStringExtra("map");
-        if (map != null && map.matches("[A-Za-z0-9_./\\\\ ()-]+"))
+        /* Custom map names routinely contain []()#!' and spaces; the old allowlist
+         * silently dropped them and the game fell back to the main menu. The late
+         * command parser quotes the argument, so only reject control characters. */
+        if (map != null && !map.isEmpty() && map.indexOf('\0') < 0)
             args.addAll(Arrays.asList("+map", map));
         String connect = intent.getStringExtra("connect");
         if (connect != null && connect.matches("[A-Za-z0-9_.:-]+"))

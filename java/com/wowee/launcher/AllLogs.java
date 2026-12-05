@@ -18,8 +18,10 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
-import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -47,7 +49,7 @@ public final class AllLogs {
                 + "меню «Поделиться». Перед отправкой лучше воспроизвести проблему ещё раз.")
             .setPositiveButton("Отправить", (d, w) -> share(a))
             .setNeutralButton("Очистить", (d, w) -> {
-                clear(dir);
+                clearAll(a);
                 Toast.makeText(a, "Логи очищены", Toast.LENGTH_SHORT).show();
             })
             .setNegativeButton("Закрыть", null)
@@ -85,45 +87,57 @@ public final class AllLogs {
         long[] budget = { MAX_TOTAL };
         try (OutputStream raw = a.getContentResolver().openOutputStream(uri);
              java.util.zip.ZipOutputStream zip = new java.util.zip.ZipOutputStream(raw)) {
+            entry(zip, "MANIFEST.txt", manifest(a).getBytes(StandardCharsets.UTF_8));
             entry(zip, "report.txt", report(a).getBytes(StandardCharsets.UTF_8));
-            entry(zip, "logcat.txt", run("logcat", "-d", "-v", "threadtime").getBytes(StandardCharsets.UTF_8));
+            entry(zip, "logcat.txt", run("logcat", "-d", "-v", "threadtime", "-t", "20000")
+                .getBytes(StandardCharsets.UTF_8));
 
             File files = a.getFilesDir();
-            collect(zip, files, "files", budget);
             File external = a.getExternalFilesDir(null);
-            if (external != null && !external.getAbsolutePath().equals(files.getAbsolutePath()))
-                collect(zip, external, "external", budget);
+            List<File> found = new ArrayList<>();
+            addTree(found, new File(files, "logs"), 3);
+            if (external != null) {
+                // These are the directories the old name-based filter never entered.
+                addTree(found, new File(external, "offline/logs"), 2);
+                addTree(found, new File(external, "psp"), 2);
+                addTree(found, new File(external, "d2"), 2);
+                addTree(found, external, 1);       // movie-debug.log and similar top-level files
+            }
+            // Newest first, so a huge old engine.log cannot eat the budget before today's crash.
+            Collections.sort(found, (x, y) -> Long.compare(y.lastModified(), x.lastModified()));
+            for (File f : found) {
+                String abs = f.getAbsolutePath();
+                boolean inFiles = abs.startsWith(files.getAbsolutePath());
+                String rootPath = inFiles ? files.getAbsolutePath()
+                    : (external != null ? external.getAbsolutePath() : "");
+                if (rootPath.isEmpty() || !abs.startsWith(rootPath)) continue;
+                String rel = abs.substring(rootPath.length()).replace('\\', '/');
+                while (rel.startsWith("/")) rel = rel.substring(1);
+                String entryName = (inFiles ? "files/" : "external/") + rel;
+                if (!add(zip, entryName, f, budget) && budget[0] <= 0) return uri;
+            }
         }
         return uri;
     }
 
-    /** Walk a tree and add log-looking files first, then everything else small enough. */
-    private static void collect(java.util.zip.ZipOutputStream zip, File root, String prefix, long[] budget) {
-        ArrayDeque<File> queue = new ArrayDeque<>();
-        queue.add(root);
-        while (!queue.isEmpty()) {
-            File dir = queue.poll();
-            File[] list = dir.listFiles();
-            if (list == null) continue;
-            for (File f : list) {
-                if (f.isDirectory()) {
-                    String n = f.getName().toLowerCase(Locale.US);
-                    if (n.equals("logs") || n.equals("crash") || n.equals("gldebug") || n.equals("log"))
-                        queue.add(f);
-                    continue;
-                }
-                if (!interesting(f.getName())) continue;
-                String rel = prefix + ":" + f.getAbsolutePath().substring(root.getAbsolutePath().length());
-                if (add(zip, rel, f, budget)) continue;
-                if (budget[0] <= 0) return;
+    /** Add all log-looking files under dir, up to depth levels of subdirectories. */
+    private static void addTree(List<File> out, File dir, int depth) {
+        if (dir == null || depth < 0 || !dir.isDirectory()) return;
+        File[] list = dir.listFiles();
+        if (list == null) return;
+        for (File f : list) {
+            if (f.isDirectory()) {
+                if (depth > 0) addTree(out, f, depth - 1);
+            } else if (interesting(f.getName()) && !out.contains(f)) {
+                out.add(f);
             }
         }
     }
 
     private static boolean interesting(String name) {
         String n = name.toLowerCase(Locale.US);
-        return n.endsWith(".log") || n.endsWith(".txt") || n.endsWith(".csv")
-            || n.contains("crash") || n.contains("logcat");
+        return n.endsWith(".log") || n.endsWith(".txt") || n.endsWith(".csv") || n.endsWith(".out")
+            || n.contains("crash") || n.contains("logcat") || n.equals("stderr") || n.equals("stdout");
     }
 
     private static boolean add(java.util.zip.ZipOutputStream zip, String name, File f, long[] budget) {
@@ -148,12 +162,32 @@ public final class AllLogs {
         }
     }
 
+    private static String manifest(Activity a) {
+        StringBuilder h = new StringBuilder();
+        h.append("=== blizz4a logs\n")
+            .append("generated: ").append(new Date()).append('\n')
+            .append("package: ").append(a.getPackageName()).append('\n')
+            .append("versionCode: ").append(Updater.installedCode(a)).append('\n');
+        try {
+            h.append("versionName: ")
+                .append(a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName).append('\n');
+        } catch (Exception ignored) { }
+        h.append("files: ").append(a.getFilesDir()).append('\n');
+        File external = a.getExternalFilesDir(null);
+        if (external != null) h.append("external: ").append(external).append('\n');
+        h.append('\n');
+        return h.toString();
+    }
+
     private static String report(Activity a) {
         StringBuilder h = new StringBuilder();
         h.append("=== device\n")
-            .append("model: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n')
-            .append("soc: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n')
-            .append("hardware: ").append(Build.HARDWARE).append(" board: ").append(Build.BOARD).append('\n')
+            .append("model: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
+        if (Build.VERSION.SDK_INT >= 31)
+            h.append("soc: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n');
+        else
+            h.append("soc: -\n");
+        h.append("hardware: ").append(Build.HARDWARE).append(" board: ").append(Build.BOARD).append('\n')
             .append("android: ").append(Build.VERSION.RELEASE).append(" (sdk ").append(Build.VERSION.SDK_INT).append(")\n")
             .append("build: ").append(Build.FINGERPRINT).append('\n')
             .append("abis: ").append(String.join(",", Build.SUPPORTED_ABIS)).append('\n')
@@ -163,6 +197,12 @@ public final class AllLogs {
         h.append("display: ").append(dm.widthPixels).append('x').append(dm.heightPixels)
             .append(" dpi ").append(dm.densityDpi)
             .append(" refresh ").append(a.getWindowManager().getDefaultDisplay().getRefreshRate()).append('\n');
+        android.content.res.Configuration cfg = a.getResources().getConfiguration();
+        h.append("fontScale: ").append(cfg.fontScale)
+            .append(" smallestWidthDp: ").append(cfg.smallestScreenWidthDp)
+            .append(" screenWidthDp: ").append(cfg.screenWidthDp).append('\n');
+        if (Build.VERSION.SDK_INT >= 30)
+            h.append("allFilesAccess: ").append(Environment.isExternalStorageManager()).append('\n');
         android.app.ActivityManager am = (android.app.ActivityManager) a.getSystemService(Activity.ACTIVITY_SERVICE);
         h.append("gles: 0x").append(Integer.toHexString(am.getDeviceConfigurationInfo().reqGlEsVersion)).append('\n');
         android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
@@ -196,6 +236,30 @@ public final class AllLogs {
         File[] list = dir.listFiles();
         if (list != null) for (File f : list) total += f.isDirectory() ? bytes(f) : f.length();
         return total;
+    }
+
+    /** Clear every log root we collect; do not touch game data (psp paks, offline db). */
+    private static void clearAll(Activity a) {
+        clear(new File(a.getFilesDir(), "logs"));
+        File external = a.getExternalFilesDir(null);
+        if (external == null) return;
+        clear(new File(external, "offline/logs"));
+        clear(new File(external, "psp/logs"));
+        clearLogFiles(new File(external, "psp"));   // session.log / stderr.log at the psp root
+        // d2/ also holds the player's saves; delete only crash/log files there.
+        clearLogFiles(new File(external, "d2"));
+        File[] top = external.listFiles();
+        if (top != null) for (File f : top)
+            if (f.isFile() && interesting(f.getName())) f.delete();
+    }
+
+    private static void clearLogFiles(File dir) {
+        File[] list = dir.listFiles();
+        if (list == null) return;
+        for (File f : list) {
+            if (f.isDirectory()) clearLogFiles(f);
+            else if (interesting(f.getName())) f.delete();
+        }
     }
 
     private static void clear(File dir) {

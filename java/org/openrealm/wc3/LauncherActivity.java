@@ -470,8 +470,21 @@ public class LauncherActivity extends Activity {
         builder.setItems(names, (dialog, which) -> {
             final File map = maps.get(which);
             new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle(map.getName()).setMessage("Удалить эту карту?")
-                .setPositiveButton("Удалить", (d, w) -> { map.delete(); updateStatus(); showMaps(); })
+                .setTitle(map.getName())
+                .setItems(new String[] {"Играть: The Frozen Throne", "Играть: Reign of Chaos", "Удалить карту"},
+                    (d, choice) -> {
+                        if (choice == 2) {
+                            new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                                .setMessage("Удалить эту карту?")
+                                .setPositiveButton("Удалить", (dd, w) -> { map.delete(); updateStatus(); showMaps(); })
+                                .setNegativeButton("Отмена", null).show();
+                            return;
+                        }
+                        /* The engine resolves +map relative to the data folder. Maps the
+                         * launcher imported live in <data>/Maps/Download. */
+                        getIntent().putExtra("map", "Maps/Download/" + map.getName());
+                        startGame(choice == 0);
+                    })
                 .setNegativeButton("Отмена", null).show();
         }).setNegativeButton("Закрыть", null).show();
     }
@@ -517,9 +530,15 @@ public class LauncherActivity extends Activity {
                     game.putExtra("frames", frames);
                     game.putExtra("profile", profile);
                     game.putExtra("particles", particles);
-                    game.putExtra("gldebug", getSharedPreferences("hub", MODE_PRIVATE).getBoolean("wc3_gldebug", false));
-                    game.putExtra("campaign_ordered", getSharedPreferences("hub", MODE_PRIVATE)
-                        .getBoolean("wc3_campaign_ordered", false));
+                    android.content.SharedPreferences hub = getSharedPreferences("hub", MODE_PRIVATE);
+                    game.putExtra("gldebug", hub.getBoolean("wc3_gldebug", false));
+                    game.putExtra("campaign_ordered", hub.getBoolean("wc3_campaign_ordered", false));
+                    /* Only override the engine config when the player used the launcher's
+                     * graphics dialog, so an in-game render-scale choice is not reset. */
+                    if (hub.contains("wc3_render_scale"))
+                        game.putExtra("render_scale", hub.getInt("wc3_render_scale", 100));
+                    if (hub.contains("wc3_zoom_max"))
+                        game.putExtra("zoom_max", hub.getInt("wc3_zoom_max", 5000));
                     if (map != null) game.putExtra("map", map);
                     startActivity(game);
                     busy = false;

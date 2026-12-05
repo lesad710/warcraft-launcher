@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,7 +31,7 @@ final class Updater {
 
     static final class Release {
         int code;
-        String name, apkUrl, pageUrl;
+        String name, apkUrl, pageUrl, sha256;
         long size;
     }
 
@@ -86,6 +87,8 @@ final class Updater {
             if (a.optString("name").toLowerCase().endsWith(".apk")) {
                 r.apkUrl = a.optString("browser_download_url");
                 r.size = a.optLong("size");
+                String digest = a.optString("digest", "");
+                if (digest.startsWith("sha256:")) r.sha256 = digest.substring(7).toLowerCase();
                 break;
             }
         }
@@ -95,7 +98,12 @@ final class Updater {
     static File download(Context c, Release r, Progress progress) throws Exception {
         File dir = c.getExternalCacheDir() != null ? c.getExternalCacheDir() : c.getCacheDir();
         File apk = new File(dir, "update-" + r.code + ".apk");
-        if (apk.isFile() && r.size > 0 && apk.length() == r.size) return apk;
+        if (apk.isFile() && r.size > 0 && apk.length() == r.size) {
+            // A cached file with the right length can still be corrupt. Verify
+            // GitHub's digest when the API supplies one; otherwise re-download.
+            if (r.sha256 == null || r.sha256.isEmpty() || r.sha256.equals(sha256(apk))) return apk;
+            apk.delete();
+        }
         File part = new File(dir, "update-" + r.code + ".part");
         HttpURLConnection http = open(r.apkUrl);
         if (http.getResponseCode() != 200) throw new Exception("HTTP " + http.getResponseCode());
@@ -112,7 +120,23 @@ final class Updater {
         }
         if (total > 0 && done != total) throw new Exception("загрузка оборвалась");
         if (!part.renameTo(apk)) throw new Exception("не удалось сохранить файл");
+        if (r.sha256 != null && !r.sha256.isEmpty() && !r.sha256.equals(sha256(apk))) {
+            apk.delete();
+            throw new Exception("APK повреждён: не совпал SHA-256");
+        }
         return apk;
+    }
+
+    private static String sha256(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new FileInputStream(f)) {
+            byte[] b = new byte[1 << 16];
+            int n;
+            while ((n = in.read(b)) > 0) md.update(b, 0, n);
+        }
+        StringBuilder h = new StringBuilder();
+        for (byte x : md.digest()) h.append(String.format("%02x", x & 0xff));
+        return h.toString();
     }
 
     /** Hands the APK to the system installer; ACTION_STATUS reports back (with the confirm screen to show). */

@@ -88,9 +88,12 @@ public final class GameLog {
         b.append("=== game: ").append(game).append('\n')
             .append("process: ").append(currentProcess()).append('\n')
             .append("time: ").append(new Date()).append('\n')
-            .append("device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n')
-            .append("soc: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n')
-            .append("android: ").append(Build.VERSION.RELEASE).append(" (sdk ").append(Build.VERSION.SDK_INT).append(")\n")
+            .append("device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
+        if (Build.VERSION.SDK_INT >= 31)
+            b.append("soc: ").append(Build.SOC_MANUFACTURER).append(' ').append(Build.SOC_MODEL).append('\n');
+        else
+            b.append("soc: -\n");
+        b.append("android: ").append(Build.VERSION.RELEASE).append(" (sdk ").append(Build.VERSION.SDK_INT).append(")\n")
             .append("build: ").append(Build.FINGERPRINT).append('\n')
             .append("abis: ").append(String.join(",", Build.SUPPORTED_ABIS)).append('\n')
             .append("launcher: ").append(Updater.installedCode(a)).append('\n');

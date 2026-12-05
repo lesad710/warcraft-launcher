@@ -280,6 +280,7 @@ public class SettingsActivity extends Activity {
 
         switch (mode) {
             case "psp": buildPsp(); break;
+            case "wc3": buildWc3(); break;
             case "pad_psp": buildPadPsp(); break;
             case "pad_wowee": buildPadWowee(); break;
             case "pad_wc3": buildPadWc3(); break;
@@ -315,6 +316,7 @@ public class SettingsActivity extends Activity {
     private static String titleFor(String mode) {
         switch (mode) {
             case "psp": return "Лёгкая версия: настройки";
+            case "wc3": return "Warcraft III: графика";
             case "pad_psp": return "Геймпад: лёгкая версия";
             case "pad_wowee": return "Геймпад: полная версия";
             case "pad_wc3": return "Геймпад: Warcraft III";
@@ -381,7 +383,8 @@ public class SettingsActivity extends Activity {
         final Spinner res = choice(q, "Разрешение 3D-мира",
             new String[] {"Полное (тяжело)", "77% (качество)", "67% (баланс)", "59% (быстро)"}, render);
         note(q, "Интерфейс всегда остаётся чётким. Ниже — быстрее, но мягче картинка.");
-        final SeekBar view = slider(q, "Дальность прорисовки", 200, 1500, 50, intOf(v, "view_distance", 700), " ярд");
+        final SeekBar view = slider(q, "Дальность прорисовки", 400, 2400, 50, intOf(v, "view_distance", 700), " ярд");
+        final SeekBar detail = slider(q, "Детализация объектов", 50, 150, 10, intOf(v, "environment_detail", 100), "%");
         final CheckBox shadows = check(q, "Тени (сильно нагружают видеокарту)", intOf(v, "shadows", 0) != 0);
         final SeekBar shadowDist = slider(q, "Дальность теней", 40, 200, 10, intOf(v, "shadow_distance", 80), " ярд");
         final CheckBox water = check(q, "Отражения в воде", intOf(v, "water_refraction", 0) != 0);
@@ -400,6 +403,7 @@ public class SettingsActivity extends Activity {
         reset.setOnClickListener(x -> {
             res.setSelection(3);
             setSlider(view, 700);
+            setSlider(detail, 100);
             shadows.setChecked(false);
             water.setChecked(false);
             normals.setChecked(false);
@@ -421,6 +425,7 @@ public class SettingsActivity extends Activity {
             c.put("fsr", r == 0 ? "0" : "1");
             c.put("fsr_quality", String.valueOf(r == 0 ? 2 : r - 1));
             c.put("view_distance", String.valueOf(sliderValue(view)));
+            c.put("environment_detail", String.valueOf(sliderValue(detail)));
             c.put("shadows", shadows.isChecked() ? "1" : "0");
             c.put("shadow_distance", String.valueOf(sliderValue(shadowDist)));
             c.put("water_refraction", water.isChecked() ? "1" : "0");
@@ -447,6 +452,31 @@ public class SettingsActivity extends Activity {
         s.setProgress(Math.max(0, Math.min(s.getMax(), (value - ms[0]) / ms[1])));
     }
 
+    // ------------------------------------------------------------------ Warcraft III graphics
+
+    /** Render scale above 100% supersamples the 3D view; the UI stays native. */
+    private void buildWc3() {
+        final android.content.SharedPreferences p = getSharedPreferences("hub", MODE_PRIVATE);
+        final int[] values = {100, 125, 150, 75, 67};
+        String[] labels = {"100% (обычное)", "125% (чётче)", "150% (макс. чёткость)",
+                           "75% (быстрее)", "67% (самое быстрое)"};
+        int current = p.getInt("wc3_render_scale", 100), selected = 0;
+        for (int i = 0; i < values.length; i++) if (values[i] == current) selected = i;
+
+        LinearLayout g = section("Картинка");
+        final Spinner res = choice(g, "Разрешение 3D-мира", labels, selected);
+        note(g, "Выше 100% — суперсэмплинг: при отдалении юниты и текст на земле остаются чёткими, "
+            + "но GPU нагружается сильнее. Интерфейс и касания всегда нативные.");
+        final SeekBar zoom = slider(g, "Максимальный зум", 3000, 7000, 250,
+            p.getInt("wc3_zoom_max", 5000), " ед.");
+        note(g, "Насколько далеко можно отдалить камеру. Карта может ограничить свой максимум "
+            + "(W3I force maximum camera zoom).");
+
+        savers.add(() -> p.edit()
+            .putInt("wc3_render_scale", values[res.getSelectedItemPosition()])
+            .putInt("wc3_zoom_max", sliderValue(zoom)).apply());
+    }
+
     // ------------------------------------------------------------------ the light version
 
     private void buildPsp() {
@@ -462,15 +492,24 @@ public class SettingsActivity extends Activity {
 
         LinearLayout g = section("Графика");
         String[] scales = {"3", "4", "5", "6"};
-        int si = Arrays.asList(scales).indexOf(prefs.getString("psp_scale", "4"));
+        int si = Arrays.asList(scales).indexOf(prefs.getString("psp_scale", "5"));
         final Spinner scale = choice(g, "Разрешение рендера",
             new String[] {"3× (быстрее)", "4× (как экран)", "5× (сглаживание)", "6× (макс. сглаживание)"}, si < 0 ? 1 : si);
         note(g, "5× и 6× сглаживают края, но FPS может упасть до 30.");
-        final SeekBar m2 = slider(g, "Дальность объектов и деревьев", 100, 600, 25, intOf(v, "m2view", 600), " ярд");
-        final SeekBar doodads = slider(g, "Радиус подгрузки объектов", 100, 600, 25, intOf(v, "doodadradius", 600), " ярд");
-        final SeekBar npc = slider(g, "Дальность NPC", 50, 300, 10, intOf(v, "npcview", 300), " ярд");
-        final SeekBar players = slider(g, "Дальность игроков", 30, 300, 10, intOf(v, "playerview", 300), " ярд");
-        final SeekBar sharp = slider(g, "Чёткая земля до", 30, 600, 10, intOf(v, "sharpdist", 600), " ярд");
+        /* Older installs shipped graphicspreset=5 (Adaptive), whose preset replaced
+         * every manual distance on load (NPCs fell to 70 yd). Seed those configs with
+         * the new phone defaults instead of the values the preset had ignored. */
+        boolean legacyAdaptive = intOf(v, "graphicspreset", 4) == 5;
+        int m2v = legacyAdaptive ? 800 : intOf(v, "m2view", 800);
+        int doodadv = legacyAdaptive ? 1200 : intOf(v, "doodadradius", 1200);
+        int npcv = legacyAdaptive ? 800 : intOf(v, "npcview", 800);
+        int playerv = legacyAdaptive ? 800 : intOf(v, "playerview", 800);
+        int sharpv = legacyAdaptive ? 800 : intOf(v, "sharpdist", 800);
+        final SeekBar m2 = slider(g, "Дальность объектов и деревьев", 100, 800, 25, m2v, " ярд");
+        final SeekBar doodads = slider(g, "Радиус подгрузки объектов", 100, 2000, 50, doodadv, " ярд");
+        final SeekBar npc = slider(g, "Дальность NPC", 50, 800, 10, npcv, " ярд");
+        final SeekBar players = slider(g, "Дальность игроков", 30, 800, 10, playerv, " ярд");
+        final SeekBar sharp = slider(g, "Чёткая земля до", 30, 800, 10, sharpv, " ярд");
         final CheckBox classicFog = check(g, "Классический туман (дальность 177 ярдов, быстрее)", intOf(v, "classicfog", 0) != 0);
         final Spinner fps = choice(g, "Ограничение кадров", new String[] {"30 FPS", "60 FPS"}, intOf(v, "framecap", 60) >= 60 ? 1 : 0);
         final CheckBox weather = check(g, "Погода", intOf(v, "weather", 1) != 0);
@@ -497,6 +536,12 @@ public class SettingsActivity extends Activity {
             c.put("npcview", String.valueOf(sliderValue(npc)));
             c.put("playerview", String.valueOf(sliderValue(players)));
             c.put("sharpdist", String.valueOf(sliderValue(sharp)));
+            /* Custom keeps the distances above; the Adaptive preset used to overwrite
+             * npcview/m2view with its own small values, which hid NPCs past ~70 yd. */
+            c.put("graphicspreset", "4");
+            c.put("adaptive30", "0");
+            c.put("npcmax", "64");
+            c.put("cfgver", "1");
             c.put("classicfog", classicFog.isChecked() ? "1" : "0");
             c.put("framecap", fps.getSelectedItemPosition() == 1 ? "60" : "30");
             c.put("weather", weather.isChecked() ? "1" : "0");

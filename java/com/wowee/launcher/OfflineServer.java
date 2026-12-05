@@ -3,6 +3,7 @@ package com.wowee.launcher;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Environment;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -48,7 +49,7 @@ import java.util.zip.ZipInputStream;
 public final class OfflineServer {
     /** AzerothCore's SQL (data/sql/base + updates), a GitHub release asset of the launcher. */
     static final String SQL_URL =
-        "https://github.com/" + Updater.REPO + "/releases/download/offline-db-1/acore-sql.zip";
+        "https://github.com/" + Updater.REPO + "/releases/download/offline-db-2/acore-sql.zip";
     static final int DB_PORT = 3306;
 
     public interface Listener { void status(String text, int permille); }
@@ -111,7 +112,14 @@ public final class OfflineServer {
     }
     private String lib(String name) { return new File(ctx.getApplicationInfo().nativeLibraryDir, name).getPath(); }
 
-    public boolean installed() { return new File(lib("libacworld.so")).isFile(); }
+    public boolean installed() {
+        // Play needs world+auth+mariadb+cli; preparation additionally needs the extractors.
+        // A missing library used to surface as a bare ProcessBuilder exception with no log.
+        for (String name : new String[] {"libacworld.so", "libacauth.so", "libmariadbd.so", "libmariadbcli.so",
+                                         "libac_mapextract.so", "libac_vmapextract.so", "libac_vmapassemble.so"})
+            if (!new File(lib(name)).isFile()) return false;
+        return true;
+    }
     public boolean dataReady() { return new File(data(), ".extracted").isFile(); }
     public boolean dbReady() { return new File(dbDir(), ".imported").isFile(); }
     public boolean prepared() { return dataReady() && dbReady(); }
@@ -381,19 +389,45 @@ public final class OfflineServer {
     /** A long-running server: output to its log; `watch` sees each line (on a thread). */
     private Process launch(List<String> cmd, File log, java.util.function.Consumer<String> watch) throws Exception {
         log.getParentFile().mkdirs();
+        // Open the log before starting the child. If the file cannot be created we still
+        // have to drain stdout, otherwise the 64 KB pipe fills and the server looks hung.
+        FileWriter opened;
+        try {
+            opened = new FileWriter(log);
+        } catch (Exception e) {
+            opened = null;
+            android.util.Log.e("OfflineServer", "cannot open " + log, e);
+        }
+        final FileWriter writer = opened;
         ProcessBuilder pb = new ProcessBuilder(cmd).directory(home()).redirectErrorStream(true);
-        final Process p = pb.start();
+        final Process p;
+        try {
+            p = pb.start();
+        } catch (Exception e) {
+            if (writer != null) try { writer.close(); } catch (Exception ignored) { }
+            throw e;
+        }
         Thread t = new Thread(() -> {
-            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
-                 FileWriter w = new FileWriter(log)) {
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
                 String line;
                 while ((line = r.readLine()) != null) {
-                    w.write(line);
-                    w.write('\n');
-                    w.flush();
+                    if (writer != null) {
+                        try {
+                            writer.write(line);
+                            writer.write('\n');
+                            writer.flush();
+                        } catch (Exception e) {
+                            android.util.Log.e("OfflineServer", "cannot write " + log, e);
+                        }
+                    }
                     if (watch != null) watch.accept(line);
                 }
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                android.util.Log.e("OfflineServer", "log pump " + log, e);
+            } finally {
+                if (writer != null) {
+                    try { writer.close(); } catch (Exception ignored) { }
+                }
             }
         }, "offline-log");
         t.setDaemon(true);
@@ -701,6 +735,20 @@ public final class OfflineServer {
         File zip = new File(dir.getParentFile(), "acore-sql.zip");
         File part = new File(dir.getParentFile(), "acore-sql.zip.part");
         deleteTree(part);
+        /* A repack build carries its own world SQL; /sdcard/Wow/offline-sql.zip lets it
+         * be installed without republishing the release asset. */
+        File local = localSqlArchive();
+        if (local != null && local.isFile()) {
+            say("База мира: локальный SQL", -1);
+            try (InputStream in = new FileInputStream(local); OutputStream o = new FileOutputStream(part)) {
+                byte[] b = new byte[1 << 16];
+                int k;
+                while ((k = in.read(b)) > 0) {
+                    if (stopRequested) throw new Exception("остановлено");
+                    o.write(b, 0, k);
+                }
+            }
+        } else {
         say("База мира: загрузка SQL", 0);
         HttpURLConnection http = (HttpURLConnection) new URL(SQL_URL).openConnection();
         http.setInstanceFollowRedirects(true);
@@ -727,15 +775,31 @@ public final class OfflineServer {
             http.disconnect();
         }
         if (total > 0 && done != total) throw new Exception("SQL скачался не полностью: " + done + " из " + total + " байт");
+        }
         if (!part.renameTo(zip)) throw new Exception("не удалось завершить загрузку SQL");
         say("База мира: распаковка", -1);
         try (InputStream in = new FileInputStream(zip)) {
             unzip(in, dir, null);
         }
-        if (!hasSql(new File(dir, "base")) || !hasSql(new File(dir, "updates")))
+        // The published acore-sql.zip keeps AzerothCore's layout: data/sql/base and
+        // data/sql/updates. Older local archives used bare base/updates; accept both, but
+        // SourceDirectory stays sqlDir() because updates_include rows use $/data/sql/...
+        File sqlRoot = new File(dir, "data/sql");
+        if (!sqlRoot.isDirectory()) sqlRoot = dir;
+        if (!hasSql(new File(sqlRoot, "base")) || !hasSql(new File(sqlRoot, "updates")))
             throw new Exception("в SQL-архиве нет полного набора base/updates");
         zip.delete();
         new File(dir, ".complete").createNewFile();
+    }
+
+    /** A world SQL archive pushed with the build: /sdcard/Wow/offline-sql.zip or app storage. */
+    private File localSqlArchive() {
+        File shared = new File(Environment.getExternalStorageDirectory(), "Wow/offline-sql.zip");
+        if (shared.isFile()) return shared;
+        File direct = new File(Environment.getExternalStorageDirectory(), "offline-sql.zip");
+        if (direct.isFile()) return direct;
+        File ext = ctx.getExternalFilesDir(null);
+        return ext != null ? new File(ext, "offline-sql.zip") : null;
     }
 
     private static boolean hasSql(File dir) {
@@ -754,10 +818,28 @@ public final class OfflineServer {
      *  the realm is filtered out and authserver exits with code 1. */
     private void updateRealm() throws Exception {
         String host = lan() ? lanAddress() : "127.0.0.1";
-        int rc = sql("UPDATE acore_auth.realmlist SET name='Офлайн', address='" + host
-            + "', localAddress='" + host + "', localSubnetMask='255.255.255.0', flag=0 WHERE id=1");
+        // id=1 may be missing on a half-restored auth DB. UPDATE ... WHERE id=1 then
+        // affects zero rows and exits 0, while authserver still ORs REALM_FLAG_OFFLINE
+        // and exits 1 because the realm query returns nothing.
+        int rc = sql("INSERT INTO acore_auth.realmlist "
+            + "(id,name,address,localAddress,localSubnetMask,port,icon,flag) VALUES "
+            + "(1,'Офлайн','" + host + "','" + host + "','255.255.255.0',8085,0,0) "
+            + "ON DUPLICATE KEY UPDATE name=VALUES(name), address=VALUES(address), "
+            + "localAddress=VALUES(localAddress), localSubnetMask=VALUES(localSubnetMask), "
+            + "port=VALUES(port), icon=VALUES(icon), flag=0");
         if (rc != 0)
             throw new Exception("не удалось сбросить флаг реалма (код " + rc + ", см. " + logs() + "/sql.log)");
+        List<String[]> rows = query("SELECT COUNT(*) FROM acore_auth.realmlist WHERE flag <> 3");
+        if (rows.isEmpty() || rows.get(0).length == 0 || "0".equals(rows.get(0)[0]))
+            throw new Exception("реалм не появился в acore_auth.realmlist (см. " + logs() + "/query.log)");
+    }
+
+    /** True when the status is a failure that must survive the next refresh, not a normal phase. */
+    static boolean looksLikeFailure(String s) {
+        if (s == null || s.isEmpty()) return false;
+        return s.startsWith("Мир сервера") || s.contains(" завершился")
+            || s.contains("не запустился") || s.startsWith("Остановлено")
+            || s.startsWith("Не подготовлен") || s.startsWith("В этой сборке");
     }
 
     /** Feeds one SQL file to the bundled MariaDB client. */
@@ -798,6 +880,51 @@ public final class OfflineServer {
         rows = query("SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES "
             + "WHERE TABLE_SCHEMA='acore_world' AND TABLE_NAME='playerbots_rpg_races'");
         return !rows.isEmpty() && "playerbots_rpg_races".equals(rows.get(0)[0]);
+    }
+
+    /** Seed only acore_playerbots before the first worldserver start. The module's
+     *  DatabaseScript prepares every playerbots statement before the world updater
+     *  creates acore_characters/acore_world, so an empty schema kills the import. */
+    private void installBotsSchemaOnly() throws Exception {
+        File sql = new File(runtime(), "bots-setup.sql");
+        if (!sql.isFile()) throw new Exception("нет SQL базы ботов — переустановите APK");
+        File only = new File(runtime(), "bots-playerbots-only.sql");
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                 new FileInputStream(sql), StandardCharsets.UTF_8));
+             java.io.BufferedWriter w = new java.io.BufferedWriter(new java.io.OutputStreamWriter(
+                 new FileOutputStream(only), StandardCharsets.UTF_8))) {
+            boolean inBots = false;
+            String line;
+            w.write("USE acore_playerbots;\n");
+            while ((line = r.readLine()) != null) {
+                String t = line.trim();
+                if (t.regionMatches(true, 0, "USE ", 0, 4)) {
+                    inBots = t.equalsIgnoreCase("USE acore_playerbots;");
+                    continue;
+                }
+                if (inBots) {
+                    w.write(line);
+                    w.newLine();
+                }
+            }
+        }
+        applySqlFile(only);
+        only.delete();
+    }
+
+    /** Stop only worldserver, leaving MariaDB/auth alive for the bot bundle install. */
+    private void stopWorld() {
+        Process p = world;
+        world = null;
+        worldReady = false;
+        worldConsole = null;
+        if (p == null) return;
+        p.destroy();
+        try {
+            p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (Exception ignored) {
+            p.destroyForcibly();
+        }
     }
 
     /** One-time install (or repair) of the playerbots database. The SQL is shipped in
@@ -861,13 +988,17 @@ public final class OfflineServer {
         writeConfigs(true, false);     // bots off: their schema does not exist yet
         startDatabase();
         createSchemas();
-        // The worldserver's updater is what creates the real tables of acore_auth (realmlist),
-        // acore_characters and acore_world. Two reports came from touching them too early:
-        // «Unknown database 'acore_characters'» from the bots bundle (it also updates guild)
-        // and «Table 'acore_auth.realmlist' doesn't exist» from setting the realm row before
-        // the updater had ever run. So: import the world first, then bots, then the realm.
+        // The module loader prepares playerbots statements before the worldserver's
+        // updater runs, so an empty acore_playerbots schema aborts the whole import
+        // with «Could not prepare statements of the playerbots database». Seed its
+        // tables first (the playerbots-only sections of bots-setup.sql), import the
+        // world, then stop worldserver and install the full bundle (which also
+        // touches acore_characters/acore_world tables that exist only after import).
+        installBotsSchemaOnly();
         startWorld("База мира: заливка (около 20–40 минут, один раз)");
+        stopWorld();
         ensureBotsDb();
+        startWorld("Мир: загрузка");
         updateRealm();                 // before authserver sets the offline bit again
         startAuth();
         say("Аккаунт и реалм", -1);

@@ -42,6 +42,7 @@ public class PspActivity extends SDLActivity {
         File root = root(this);
         root.mkdirs();
         new File(root, "ms0").mkdirs();
+        migrateConfig(root);
         setEnv("WOWEE_PSP_ROOT", root.getAbsolutePath());
         setEnv("WOWEE_MS0", new File(root, "ms0").getAbsolutePath());
         // Rendered at 6x and averaged down to the panel (supersampling: smooth edges),
@@ -49,7 +50,7 @@ public class PspActivity extends SDLActivity {
         // The launcher's settings (com.wowee.launcher.SettingsActivity, prefs "launcher").
         android.content.SharedPreferences prefs = getSharedPreferences("launcher", MODE_PRIVATE);
         String scale = systemProperty("debug.wowee.pspscale");
-        if (scale == null || scale.isEmpty()) scale = prefs.getString("psp_scale", "4");
+        if (scale == null || scale.isEmpty()) scale = prefs.getString("psp_scale", "5");
         setEnv("WOWEE_SCALE", scale);
         setEnv("WOWEE_TOUCH_SIZE", String.valueOf(prefs.getFloat("psp_touch_size", 1.0f)));
         setEnv("WOWEE_TOUCH_ALPHA", String.valueOf(prefs.getFloat("psp_touch_alpha", 1.0f)));
@@ -80,6 +81,62 @@ public class PspActivity extends SDLActivity {
         stopService(new android.content.Intent(this, PspSessionService.class));
         super.onDestroy();
         if (isFinishing()) android.os.Process.killProcess(android.os.Process.myPid());
+    }
+
+    /**
+     * One-time fix for wowee.cfg templates that shipped graphicspreset=5 (Adaptive)
+     * with npcview=70. The preset replaced the manual distances on load, so NPCs and
+     * mobs disappeared past ~70 yards. Rewrite such a config to Custom with the phone
+     * defaults once (cfgver marker), then leave the player's later choices alone.
+     */
+    private static void migrateConfig(File root) {
+        File cfg = new File(root, "wowee.cfg");
+        if (!cfg.isFile()) return;
+        try {
+            java.util.List<String> lines = java.nio.file.Files.readAllLines(cfg.toPath());
+            java.util.LinkedHashMap<String, String> kv = new java.util.LinkedHashMap<>();
+            for (String line : lines) {
+                int eq = line.indexOf('=');
+                if (eq > 0 && !line.startsWith("#"))
+                    kv.put(line.substring(0, eq).trim(), line.substring(eq + 1).trim());
+            }
+            if (kv.containsKey("cfgver")) return;
+            int npcview = 70;
+            try { npcview = Integer.parseInt(kv.getOrDefault("npcview", "70")); } catch (Exception ignored) { }
+            boolean legacyAdaptive = "5".equals(kv.getOrDefault("graphicspreset", "5")) && npcview <= 70;
+            if (legacyAdaptive) {
+                kv.put("graphicspreset", "4");
+                kv.put("adaptive30", "0");
+                kv.put("npcview", "800");
+                kv.put("m2view", "800");
+                kv.put("playerview", "800");
+                kv.put("sharpdist", "800");
+                kv.put("doodadradius", "1200");
+                kv.put("npcmax", "64");
+                kv.put("terrainsharp", "1");
+                kv.put("terraindetail", "1");
+                kv.put("classicfog", "0");
+            }
+            kv.put("cfgver", "1");
+            java.util.Set<String> done = new java.util.HashSet<>();
+            java.util.ArrayList<String> out = new java.util.ArrayList<>();
+            for (String line : lines) {
+                int eq = line.indexOf('=');
+                String key = eq > 0 && !line.startsWith("#") ? line.substring(0, eq).trim() : null;
+                if (key != null && kv.containsKey(key)) {
+                    out.add(key + "=" + kv.get(key));
+                    done.add(key);
+                } else {
+                    out.add(line);
+                }
+            }
+            for (java.util.Map.Entry<String, String> e : kv.entrySet())
+                if (!done.contains(e.getKey())) out.add(e.getKey() + "=" + e.getValue());
+            java.nio.file.Files.write(cfg.toPath(), out);
+            Log.i("PspActivity", "wowee.cfg migrated to Custom: npcview=800 adaptive=0");
+        } catch (Exception e) {
+            Log.w("PspActivity", "wowee.cfg migrate failed", e);
+        }
     }
 
     private static String systemProperty(String name) {

@@ -23,7 +23,8 @@ public class D2Activity extends SDLActivity {
 
     private String[] buildArguments() {
         String dir = getIntent().getStringExtra("dir");
-        if (dir == null || dir.isEmpty()) dir = "/storage/emulated/0/Diablo2";
+        if (dir == null || dir.isEmpty())
+            dir = new java.io.File(android.os.Environment.getExternalStorageDirectory(), "Diablo2").getAbsolutePath();
         File save = new File(getExternalFilesDir(null), "d2");
         save.mkdirs();
         String lang = getIntent().getStringExtra("lang");

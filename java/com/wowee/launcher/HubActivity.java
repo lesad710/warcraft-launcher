@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.DocumentsContract;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -57,6 +58,8 @@ public class HubActivity extends Activity {
     private static final int GOLD = 0xFFE0BC66, PAPER = 0xFFEDE6D6, DIM = 0xFF9A958A, BG = 0xFF101216;
     private static final int TAB_FULL = 0, TAB_LIGHT = 1, TAB_WC3 = 2, TAB_D1 = 3, TAB_D2 = 4, NTABS = 5;
     private static final Pattern PROGRESS = Pattern.compile("Extracted (\\d+) / (\\d+) files");
+    private static final Pattern EXTRACT_SUMMARY =
+        Pattern.compile("Extracted (\\d+) / (\\d+) files \\((\\d+) ok, (\\d+) skipped, (\\d+) failed");
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private android.content.SharedPreferences prefs;
@@ -84,11 +87,45 @@ public class HubActivity extends Activity {
     private volatile Page active;
     private volatile boolean stopRequested;
     private volatile Thread prepThread;
+    private static final int REQ_PICK_FOLDER = 0x5701;
+    private Page pickPage;
+    private String pickKey;
 
     private boolean pspDataReady() {
         File root = com.wowee.psp.PspActivity.root(this);
-        return new File(root, "data/ui.pak").isFile() && new File(root, "data/.prepared").isFile()
-            || new File(root, "data/ui.pak").isFile() && !new File(root, "work").exists();
+        File data = new File(root, "data");
+        // ui.pak alone is not a playable install: without creatures.pak there is no NPC
+        // renderer at all, and without characters/items the player is invisible. The old
+        // "ui.pak and no work/" fallback let an interrupted Kiln run look ready.
+        for (String pak : new String[] {"ui.pak", "creatures.pak", "characters.pak", "items.pak"})
+            if (!new File(data, pak).isFile()) return false;
+        /* A phone bake from an older Kiln (or one killed by low RAM/storage) leaves
+         * creatures.pak without the sorted "~fence" TOC. The engine can open it, but
+         * NPC model/skin records pair wrongly and the world shows no NPC models;
+         * only environments and players remain. Make the player bake it again. */
+        if (!Boolean.TRUE.equals(pakHasFence(new File(data, "creatures.pak")))) return false;
+        return new File(data, ".prepared").isFile() || !new File(root, "work").exists();
+    }
+
+    /** true/false for a WPAK's sorted fence; null when the file is not a WPAK. */
+    private static Boolean pakHasFence(File f) {
+        try (java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "r")) {
+            if (r.length() < 16) return Boolean.FALSE;
+            byte[] h = new byte[16];
+            r.readFully(h);
+            if (h[0] != 'W' || h[1] != 'P' || h[2] != 'A' || h[3] != 'K') return null;
+            long records = (h[8] & 255L) | (h[9] & 255L) << 8 | (h[10] & 255L) << 16 | (h[11] & 255L) << 24;
+            long at = 16 + 64 * (records - 1);
+            if (records < 1 || records > 20000000L || at + 48 > r.length()) return Boolean.FALSE;
+            r.seek(at);
+            byte[] n = new byte[48];
+            r.readFully(n);
+            int end = 0;
+            while (end < n.length && n[end] != 0) end++;
+            return "~fence".equals(new String(n, 0, end, java.nio.charset.StandardCharsets.US_ASCII));
+        } catch (Exception e) {
+            return Boolean.FALSE;
+        }
     }
     private volatile Process extractor;
 
@@ -115,7 +152,8 @@ public class HubActivity extends Activity {
         File sd = Environment.getExternalStorageDirectory();
         for (String p : new String[] {"wow/Data", "World of Warcraft/Data", "WoW/Data", "Wow/Data"}) {
             File f = new File(sd, p);
-            if (new File(f, "common.MPQ").isFile() || new File(f, "patch.MPQ").isFile()) return f.getAbsolutePath();
+            if (new File(f, "common.MPQ").isFile() || new File(f, "common-2.MPQ").isFile()
+                || new File(f, "patch.MPQ").isFile()) return f.getAbsolutePath();
         }
         return new File(sd, "wow/Data").getAbsolutePath();
     }
@@ -233,6 +271,9 @@ public class HubActivity extends Activity {
             if (!focused) prefs.edit().putString("client_path", p.path.getText().toString().trim()).apply();
         });
         c.addView(p.path);
+        Button browse = button("Обзор…", false);
+        browse.setOnClickListener(v -> pickFolder(p, "client_path"));
+        c.addView(browse, spaced(6));
         Button find = button("Найти автоматически", false);
         find.setTextSize(14);
         find.setOnClickListener(v -> findClient());
@@ -406,18 +447,6 @@ public class HubActivity extends Activity {
             if (!has) prefs.edit().putString("offline_lan_ip", p.offIp.getText().toString().trim()).apply();
         });
         c.addView(p.offIp, spaced(2));
-        p.offBots = new CheckBox(this);
-        p.offBots.setText("Боты (случайные герои рядом с вами)");
-        p.offBots.setTextColor(PAPER);
-        p.offBots.setTextSize(14);
-        p.offBots.setButtonTintList(android.content.res.ColorStateList.valueOf(GOLD));
-        p.offBots.setChecked(prefs.getBoolean("offline_bots", true));
-        p.offBots.setOnCheckedChangeListener((v, on) -> {
-            prefs.edit().putBoolean("offline_bots", on).apply();
-            for (Page q : pages) if (q != null && q.offBots != null && q.offBots.isChecked() != on) q.offBots.setChecked(on);
-            refreshOffline();
-        });
-        c.addView(p.offBots, spaced(2));
         p.offStatus = label("", 14, DIM, false);
         c.addView(p.offStatus, spaced(4));
         p.offProgress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -487,7 +516,7 @@ public class HubActivity extends Activity {
             + ". Аккаунт: " + srv.user() + " / " + srv.password();
         else if (srv.prepared()) {
             String st = srv.lastStatus();
-            s = st != null && st.startsWith("Мир сервера") ? st
+            s = OfflineServer.looksLikeFailure(st) ? st
                 : "Готов (" + (srv.lan() ? srv.lanAddress() : "127.0.0.1")
                 + "). Сервер запустится при нажатии «Играть». Аккаунт: " + srv.user() + " / " + srv.password();
         }
@@ -780,6 +809,20 @@ public class HubActivity extends Activity {
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_PICK_FOLDER) {
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+            try {
+                String path = treePath(data.getData());
+                if (path != null) {
+                    if (pickPage != null && pickPage.path != null) pickPage.path.setText(path);
+                    if (pickKey != null) prefs.edit().putString(pickKey, path).apply();
+                    refresh();
+                }
+            } catch (Exception e) {
+                alert("Выбор папки", "Не удалось определить путь: " + e.getMessage());
+            }
+            return;
+        }
         if (requestCode != PICK_SERVER_SQL && requestCode != PICK_SERVER_CONF) {
             super.onActivityResult(requestCode, resultCode, data);
             return;
@@ -977,8 +1020,8 @@ public class HubActivity extends Activity {
         w3.play2.setOnClickListener(v -> wc3(true, true).run());
         play.addView(w3.play2, spaced(8));
         col[0].addView(play, spaced(18));
-        col[1].addView(toolsCard(new String[] {"Файлы игры и карты", "Геймпад", "Главы кампании", "Журнал графики (отладка)"},
-            new Runnable[] {wc3(false, false), settings("pad_wc3"), this::campaignDialog,
+        col[1].addView(toolsCard(new String[] {"Файлы игры и карты", "Графика", "Геймпад", "Главы кампании", "Журнал графики (отладка)"},
+            new Runnable[] {wc3(false, false), settings("wc3"), settings("pad_wc3"), this::campaignDialog,
                 () -> DebugLog.dialog(this, prefs)}), spaced(col[2] == null ? 0 : 14));
         TextView hint = label("Управление: тап по своему юниту — выделить, по земле или врагу — приказ, "
             + "удержание — рамка, свайп — камера, щипок — зум. Кнопки 1–3 — отряды, долгое нажатие "
@@ -994,7 +1037,7 @@ public class HubActivity extends Activity {
         d1.play2.setOnClickListener(v -> launchD1(true));
         d1play.addView(d1.play2, spaced(8));
         col[0].addView(d1play, spaced(18));
-        col[1].addView(folderCard(d1, "d1_path", "/storage/emulated/0/Diablo",
+        col[1].addView(folderCard(d1, "d1_path", defaultGamePath("Diablo"),
             "Папка с DIABDAT.MPQ (с диска или GOG). Для Hellfire рядом нужны hellfire.mpq и hf*.mpq."), spaced(col[2] == null ? 0 : 14));
         col[1].addView(langCard("d1_lang", "Русский скачается сам при первом запуске (ru.mpq, нужен интернет)."), spaced(14));
         TextView d1hint = label("Управление: экранный стик и кнопки DevilutionX, тап по экрану — ходьба и действие. "
@@ -1004,7 +1047,7 @@ public class HubActivity extends Activity {
         // ---- Diablo II (statically recompiled 1.13c; the player's own files)
         Page d2 = pages[TAB_D2] = page("Diablo II", "Lord of Destruction 1.13c", col);
         col[0].addView(playCard(d2, "Играть", this::launchD2), spaced(18));
-        col[1].addView(folderCard(d2, "d2_path", "/storage/emulated/0/Diablo2",
+        col[1].addView(folderCard(d2, "d2_path", defaultGamePath("Diablo2"),
             "Папка с установленной игрой 1.13c: MPQ-архивы, Game.exe и D2*.dll"), spaced(col[2] == null ? 0 : 14));
         col[1].addView(langCard("d2_lang", "Английский — из архивов игры. Другие — языковые пакеты в data/local папки игры."),
             spaced(14));
@@ -1075,15 +1118,14 @@ public class HubActivity extends Activity {
     private volatile Updater.Release release;
     private volatile boolean updating;
 
-    /** The author's Telegram channel and contact (asked for by the players). */
+    /** The author's Telegram channel (asked for by the players). */
     private LinearLayout linksBar() {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER);
         row.setBackgroundColor(0xFF16191F);
         row.setPadding(dp(12), dp(4), dp(12), dp(2));
-        String[][] links = {{"✈ Telegram-канал: @st_mobile_port", "https://t.me/st_mobile_port"},
-                            {"✉ Написать автору: @Lesad710", "https://t.me/Lesad710"}};
+        String[][] links = {{"✈ Telegram-канал: @st_mobile_port", "https://t.me/st_mobile_port"}};
         for (int i = 0; i < links.length; i++) {
             TextView t = label(links[i][0], 14, GOLD, false);
             t.setPadding(dp(14), dp(4), dp(14), dp(4));
@@ -1269,7 +1311,33 @@ public class HubActivity extends Activity {
             if (!focused) { prefs.edit().putString(key, p.path.getText().toString().trim()).apply(); refresh(); }
         });
         c.addView(p.path);
+        Button browse = button("Обзор…", false);
+        browse.setOnClickListener(v -> pickFolder(p, key));
+        c.addView(browse, spaced(8));
         return c;
+    }
+
+    /** SAF tree picker; converts the common primary/secondary volume ids back to a path. */
+    private void pickFolder(Page p, String key) {
+        pickPage = p;
+        pickKey = key;
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try {
+            startActivityForResult(i, REQ_PICK_FOLDER);
+        } catch (Exception e) {
+            alert("Выбор папки", "Системный выбор папки недоступен: " + e.getMessage());
+        }
+    }
+
+    private static String treePath(Uri uri) {
+        String id = DocumentsContract.getTreeDocumentId(uri);
+        int colon = id.indexOf(':');
+        if (colon < 0) return null;
+        String volume = id.substring(0, colon), rel = id.substring(colon + 1);
+        if ("primary".equals(volume) || "home".equals(volume))
+            return new File(Environment.getExternalStorageDirectory(), rel).getAbsolutePath();
+        return new File("/storage/" + volume, rel).getAbsolutePath();
     }
 
     /** English / Russian, kept in prefs under key ("en" / "ru"). */
@@ -1336,7 +1404,12 @@ public class HubActivity extends Activity {
         return c;
     }
 
-    private File d1Dir() { return new File(prefs.getString("d1_path", "/storage/emulated/0/Diablo")); }
+    /** Shared-storage path that works for secondary users/profiles, not /storage/emulated/0 hardcoded. */
+    private static String defaultGamePath(String name) {
+        return new File(Environment.getExternalStorageDirectory(), name).getAbsolutePath();
+    }
+
+    private File d1Dir() { return new File(prefs.getString("d1_path", defaultGamePath("Diablo"))); }
 
     private static boolean hasFile(File dir, String name) {
         return new File(dir, name).isFile() || new File(dir, name.toUpperCase(java.util.Locale.ROOT)).isFile();
@@ -1400,7 +1473,7 @@ public class HubActivity extends Activity {
         }, "d1-ru").start();
     }
 
-    private File d2Dir() { return new File(prefs.getString("d2_path", "/storage/emulated/0/Diablo2")); }
+    private File d2Dir() { return new File(prefs.getString("d2_path", defaultGamePath("Diablo2"))); }
 
     private boolean d2Ready() {
         File d = d2Dir();
@@ -1643,18 +1716,34 @@ public class HubActivity extends Activity {
         if (exps != null) for (File e : exps) new File(e, ".extract_complete").delete();
         post(title, "", -1);
         final String[] last = {""};
+        final int[] failed = {-1}, skipped = {-1};
         ProcessBuilder pb = new ProcessBuilder(exe.getAbsolutePath(), "--mpq-dir", mpq.getAbsolutePath(),
             "--output", out.getAbsolutePath(), "--expansion-subdir");
         pb.directory(wowRoot());
-        int rc = runProcess(pb, line -> {
-            last[0] = line;
-            Matcher m = PROGRESS.matcher(line);
-            if (m.find()) {
-                long done = Long.parseLong(m.group(1)), total = Long.parseLong(m.group(2));
-                post(null, String.format("%,d из %,d файлов", done, total), (int) (total > 0 ? done * 1000 / total : 0));
-            }
-        });
+        File log = new File(wowRoot(), "logs/full-extract-" +
+            new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(new java.util.Date()) + ".log");
+        log.getParentFile().mkdirs();
+        int rc;
+        try (java.io.BufferedWriter bw = new java.io.BufferedWriter(new java.io.FileWriter(log))) {
+            rc = runProcess(pb, line -> {
+                last[0] = line;
+                try { bw.write(line); bw.newLine(); } catch (Exception ignored) { }
+                Matcher m = PROGRESS.matcher(line);
+                if (m.find()) {
+                    long done = Long.parseLong(m.group(1)), total = Long.parseLong(m.group(2));
+                    post(null, String.format("%,d из %,d файлов", done, total), (int) (total > 0 ? done * 1000 / total : 0));
+                }
+                Matcher s = EXTRACT_SUMMARY.matcher(line);
+                if (s.find()) {
+                    skipped[0] = Integer.parseInt(s.group(4));
+                    failed[0] = Integer.parseInt(s.group(5));
+                }
+            });
+        }
         if (rc != 0) return "Распаковка не удалась (код " + rc + "): " + last[0];
+        if (failed[0] > 0)
+            return "Распаковка завершилась с ошибками: пропущено " + skipped[0]
+                + ", не удалось " + failed[0] + " (см. " + log + ")";
         File[] done = new File(out, "expansions").listFiles();
         if (done != null) for (File e : done)
             if (new File(e, "manifest.json").isFile()) new File(e, ".extract_complete").createNewFile();
@@ -1741,6 +1830,12 @@ public class HubActivity extends Activity {
         File out = com.wowee.psp.PspActivity.root(this);
         out.mkdirs();
         new File(out, "data/.prepared").delete();
+        /* Delete an unfenced model pak: Kiln's manifest then sees its output
+         * missing and re-bakes just that step with the current converter. */
+        for (String pak : new String[] {"creatures.pak", "items.pak"}) {
+            File f = new File(out, "data/" + pak);
+            if (f.isFile() && !Boolean.TRUE.equals(pakHasFence(f))) f.delete();
+        }
         // Keep out/work: Kiln's manifest and extracted-prefix cache are what make a retry resume
         // instead of unpacking the client all over again. It is removed only after a successful run.
         String lib = getApplicationInfo().nativeLibraryDir;
@@ -1872,7 +1967,7 @@ public class HubActivity extends Activity {
         {"light_shafts", "0"}, {"sun_shafts", "0"}, {"lens_flare", "0"}, {"sharp_stars", "0"},
         {"water_refraction", "0"}, {"normal_mapping", "0"}, {"pom", "0"},
         {"ground_clutter_density", "0"}, {"grass_enabled", "0"},
-        {"particle_density", "50"}, {"weather_detail", "1"}, {"environment_detail", "50"},
+        {"particle_density", "50"}, {"weather_detail", "1"}, {"environment_detail", "100"},
         {"texture_filtering", "2"}, {"ray_traced_lighting", "0"},
         {"frame_cap", "1"}, {"vsync", "1"},
     };
@@ -1883,6 +1978,11 @@ public class HubActivity extends Activity {
         {"antialiasing", "0"}, {"shadows", "0"},
     };
     private static final String PROFILE_MARKER_V2 = ".mobile_profile_v2";
+    /** v3: the old profile hid environment detail at 50%, which made M2/doodads pop in at ~200 yd. */
+    private static final String[][] MOBILE_PROFILE_V3 = {
+        {"environment_detail", "100"},
+    };
+    private static final String PROFILE_MARKER_V3 = ".mobile_profile_v3";
 
     private void applyMobileProfileOnce() {
         File config = new File(wowRoot(), "config");
@@ -1891,7 +1991,11 @@ public class HubActivity extends Activity {
         if (marker.exists()) {
             marker = new File(config, PROFILE_MARKER_V2);
             profile = MOBILE_PROFILE_V2;
-            if (marker.exists()) return;
+            if (marker.exists()) {
+                marker = new File(config, PROFILE_MARKER_V3);
+                profile = MOBILE_PROFILE_V3;
+                if (marker.exists()) return;
+            }
         }
         // The client rewrites settings.cfg when it exits: never edit it under a live ":wow".
         android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
@@ -1912,7 +2016,10 @@ public class HubActivity extends Activity {
             // no settings yet: the client fills in every other key with its defaults
         }
         for (String[] kv : profile) values.put(kv[0], kv[1]);
-        if (profile == MOBILE_PROFILE) new File(config, PROFILE_MARKER_V2).delete();
+        if (profile == MOBILE_PROFILE) {
+            new File(config, PROFILE_MARKER_V2).delete();
+            new File(config, PROFILE_MARKER_V3).delete();
+        }
         try (java.io.FileWriter w = new java.io.FileWriter(settings)) {
             for (java.util.Map.Entry<String, String> e : values.entrySet())
                 w.write(e.getKey() + "=" + e.getValue() + "\n");
