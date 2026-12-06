@@ -101,6 +101,10 @@ def load_config() -> tuple[list[Game], dict]:
         g.binary = s.get("binary") or next((str(p) for p in g.binary_candidates if p.is_file()), "")
         g.data = s.get("data") or next((str(p) for p in g.data_candidates if p.is_dir()), "")
         g.client = s.get("client") or ""
+        if not g.client and g.key == "wow" and (PROJECT / "Data/common.MPQ").is_file():
+            g.client = str(PROJECT / "Data")
+        if not g.client and g.key == "lite" and (PROJECT / "Data").is_dir():
+            g.client = str(PROJECT)
     return games, raw
 
 
@@ -152,6 +156,10 @@ def launch(g: Game) -> str:
     elif g.key == "wc3":
         if data:
             args += ["-data", str(data)]
+        # The user config may remember windowed mode or a 4:3 window; the
+        # command line wins. Native fullscreen and stretch fill the monitor.
+        args += ["+set", "vid_fullscreen", "1", "+set", "vid_native", "1",
+                 "+set", "ui_canvas_policy", "1"]
     elif g.key == "d2":
         if data:
             args.append(str(data))
