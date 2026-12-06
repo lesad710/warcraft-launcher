@@ -176,7 +176,7 @@ def launch(g: Game) -> str:
         # The user config may remember windowed mode or a 4:3 window; the
         # command line wins. Native fullscreen and stretch fill the monitor.
         args += ["+set", "vid_fullscreen", "1", "+set", "vid_native", "1",
-                 "+set", "ui_canvas_policy", "1"]
+                 "+set", "ui_canvas_policy", "2"]
     elif g.key == "d2":
         if data:
             args.append(str(data))
