@@ -57,12 +57,6 @@ def default_games() -> list[Game]:
              [PROJECT / "src/build/bin/wowee", PROJECT / "src/build-clang/wowee", PROJECT / "src/build/wowee"],
              [PROJECT / "src/Data", Path.home() / ".local/share/wowee/Data"],
              ["Vulkan", "аддоны", "офлайн"]),
-        Game("lite", "WoW Lite", "PSP-порт · лёгкая версия",
-             "Тот же мир на лёгком движке: 60 FPS на слабом железе, данные из Kiln.",
-             "L", ("#1f5046", "#0d2723"),
-             [PROJECT / "ambernic-port/build-host/wowee", PROJECT / "ambernic-port/build/wowee"],
-             [PROJECT / "kiln-out", Path.home() / "wowee"],
-             ["60 FPS", "PSP-порт", "Kiln"]),
         Game("wc3", "Warcraft III", "Reign of Chaos · The Frozen Throne",
              "OpenRealm: кампании, кастомные карты и DotA на родном движке WarCraft III.",
              "III", ("#5a2d2a", "#261111"),
@@ -579,7 +573,7 @@ class Launcher(QMainWindow):
         lay.addSpacing(18)
 
         self.nav_buttons: list[QPushButton] = []
-        labels = ["Библиотека", "WoW", "WoW Lite", "Warcraft III", "Diablo", "Diablo II", "StarCraft II", "Настройки"]
+        labels = ["Библиотека"] + [g.name for g in self.games] + ["Настройки"]
         for i, text in enumerate(labels):
             b = QPushButton(text); b.setObjectName("nav"); b.setCheckable(True)
             b.clicked.connect(lambda _=False, idx=i: self._activate(idx))
@@ -590,10 +584,11 @@ class Launcher(QMainWindow):
         return side
 
     def _activate(self, idx: int):
-        # 0 library, 1..6 games, 7 settings; stack: 0 home, 1 settings, 2.. details
+        # 0 library, 1..games, settings last; stack: 0 home, 1 settings, 2.. details
+        settings_idx = len(self.games) + 1
         if idx == 0:
             page = 0
-        elif idx == 7:
+        elif idx == settings_idx:
             page = 1
         else:
             page = 1 + idx
@@ -661,7 +656,7 @@ class Launcher(QMainWindow):
         cn = QLabel("WoW: распаковать клиент в формат движка. WoW Lite: собрать данные Kiln для PSP-порта. "
                     "Warcraft III, Diablo и Diablo II читают MPQ напрямую — конвертация не нужна.")
         cn.setObjectName("tiny"); cn.setWordWrap(True); cl.addWidget(cn)
-        for g, label in ((self.games[0], "WoW: папка Data клиента"), (self.games[1], "WoW Lite: папка клиента (Wow.exe + Data)")):
+        for g, label in ((next(x for x in self.games if x.key == "wow"), "WoW: папка Data клиента"),):
             r = QHBoxLayout(); r.setSpacing(8)
             lab = QLabel(label); lab.setObjectName("tiny"); lab.setFixedWidth(230); r.addWidget(lab)
             e = QLineEdit(g.client); e.setObjectName("path")
