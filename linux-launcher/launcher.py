@@ -447,6 +447,10 @@ class GameDetail(QWidget):
         edit = QPushButton("Настроить"); edit.setObjectName("ghostSmall")
         edit.clicked.connect(lambda: self.window().edit_game(game))
         row.addWidget(edit)
+        if game.key in ("wow", "lite"):
+            prep = QPushButton("Подготовить данные"); prep.setObjectName("ghostSmall")
+            prep.clicked.connect(lambda: self.window().run_converter(game))
+            row.addWidget(prep)
         row.addStretch(1)
         outer.addLayout(row)
         outer.addStretch(1)
