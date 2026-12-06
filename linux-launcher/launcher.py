@@ -152,7 +152,24 @@ def launch(g: Game) -> str:
                 template = PROJECT / "android-combo/psp/wowee.cfg"
                 if template.is_file():
                     cfg.write_bytes(template.read_bytes())
-        cwd = binary.parent
+            if cfg.is_file():
+                v = _read_kv(cfg)
+                v["netdialog"] = "0"   # the PSP network picker has no keyboard on the desktop
+                _write_kv(cfg, v)
+            # fsInit() takes the folder of argv[0] as the data root: run a
+            # relative ./wowee from the data folder, not the absolute build path.
+            link = data / "wowee"
+            try:
+                if not link.exists():
+                    link.symlink_to(binary)
+            except OSError:
+                pass
+            binary = link
+            cwd = data
+            env["WOWEE_SCALE"] = "4"       # 480x360 x4, downsampled to the window
+            env["WOWEE_STRETCH"] = "0"     # native 480x272 (16:9); no picture stretching
+        else:
+            cwd = binary.parent
     elif g.key == "wc3":
         if data:
             args += ["-data", str(data)]
@@ -169,7 +186,8 @@ def launch(g: Game) -> str:
             args += ["--data-dir", str(data)]
             cwd = data
     try:
-        g.proc = subprocess.Popen([str(binary), *args], cwd=str(cwd), env=env,
+        program = "./wowee" if g.key == "lite" and data and Path(cwd) == data else str(binary)
+        g.proc = subprocess.Popen([program, *args], cwd=str(cwd), env=env,
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                   start_new_session=True)
         return f"Запуск: {g.name}"
