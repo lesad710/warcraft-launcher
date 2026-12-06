@@ -14,7 +14,8 @@ from PyQt5.QtGui import QColor, QFont, QLinearGradient, QPainter, QBrush, QPixma
 from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout,
     QStackedWidget, QFrame, QFileDialog, QLineEdit, QGridLayout, QScrollArea,
-    QSizePolicy, QGraphicsDropShadowEffect, QMessageBox,
+    QSizePolicy, QGraphicsDropShadowEffect, QMessageBox, QDialog, QFormLayout,
+    QDialogButtonBox, QSpinBox, QComboBox, QCheckBox,
 )
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -43,7 +44,9 @@ class Game:
     chips: list[str] = field(default_factory=list)
     binary: str = ""
     data: str = ""
+    client: str = ""
     coming_soon: bool = False
+    proc: object = None
 
 
 def default_games() -> list[Game]:
@@ -97,11 +100,12 @@ def load_config() -> tuple[list[Game], dict]:
         s = saved.get(g.key, {})
         g.binary = s.get("binary") or next((str(p) for p in g.binary_candidates if p.is_file()), "")
         g.data = s.get("data") or next((str(p) for p in g.data_candidates if p.is_dir()), "")
+        g.client = s.get("client") or ""
     return games, raw
 
 
 def save_config(games: list[Game], raw: dict) -> None:
-    raw["games"] = {g.key: {"binary": g.binary, "data": g.data} for g in games}
+    raw["games"] = {g.key: {"binary": g.binary, "data": g.data, "client": g.client} for g in games}
     CONFIG.parent.mkdir(parents=True, exist_ok=True)
     CONFIG.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -131,6 +135,9 @@ def launch(g: Game) -> str:
     if g.key == "wow":
         if data:
             env["WOW_DATA_PATH"] = str(data)
+        cfgroot = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "blizz4a-launcher/wowee"
+        cfgroot.mkdir(parents=True, exist_ok=True)
+        env["WOWEE_CONFIG_ROOT"] = str(cfgroot)
     elif g.key == "lite":
         if data:
             env["WOWEE_PSP_ROOT"] = str(data)
@@ -154,9 +161,9 @@ def launch(g: Game) -> str:
             args += ["--data-dir", str(data)]
             cwd = data
     try:
-        subprocess.Popen([str(binary), *args], cwd=str(cwd), env=env,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         start_new_session=True)
+        g.proc = subprocess.Popen([str(binary), *args], cwd=str(cwd), env=env,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  start_new_session=True)
         return f"Запуск: {g.name}"
     except Exception as e:
         return f"Не удалось запустить: {e}"
@@ -199,6 +206,9 @@ class Card(QFrame):
         self.play = QPushButton("Играть"); self.play.setObjectName("playSmall")
         self.play.clicked.connect(self.do_play)
         row.addWidget(self.play)
+        self.stop = QPushButton("Стоп"); self.stop.setObjectName("ghostSmall")
+        self.stop.clicked.connect(self.do_stop)
+        row.addWidget(self.stop)
         edit = QPushButton("Настроить"); edit.setObjectName("ghostSmall")
         edit.clicked.connect(self.edit)
         row.addWidget(edit)
@@ -216,18 +226,161 @@ class Card(QFrame):
         else:
             self.detail.setText((self.game.binary or "бинарник не найден") + "\n" + (self.game.data or "папка данных не выбрана"))
         self.play.setEnabled(bool(self.game.binary) and not self.game.coming_soon)
+        running = self.game.proc is not None and self.game.proc.poll() is None
+        self.stop.setEnabled(running)
+        self.play.setText("Запущено" if running else "Играть")
 
     def do_play(self):
         msg = launch(self.game)
         win = self.window()
         if hasattr(win, "toast"):
             win.toast(msg)
+        self.refresh()
+
+    def do_stop(self):
+        if hasattr(self.window(), "stop_game"):
+            self.window().stop_game(self.game)
+        self.refresh()
 
     def edit(self):
         win = self.window()
         if hasattr(win, "edit_game"):
             win.edit_game(self.game)
 
+
+
+
+def _read_kv(path: Path) -> dict:
+    out = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip()
+    return out
+
+
+def _write_kv(path: Path, values: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines() if path.is_file() else []
+    seen = set()
+    out = []
+    for line in lines:
+        if "=" in line and not line.lstrip().startswith("#"):
+            k = line.split("=", 1)[0].strip()
+            if k in values:
+                out.append(f"{k}={values[k]}")
+                seen.add(k)
+                continue
+        out.append(line)
+    for k, v in values.items():
+        if k not in seen:
+            out.append(f"{k}={v}")
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+class GameSettings(QDialog):
+    """The phone launcher's per-game settings, on the desktop: server, picture, camera."""
+    def __init__(self, parent, game: Game):
+        super().__init__(parent)
+        self.game = game
+        self.setWindowTitle("Настройки — " + game.name)
+        self.resize(520, 560)
+        outer = QVBoxLayout(self)
+        form = QFormLayout()
+        self.widgets = {}
+        self.cfg_path = None
+
+        if game.key == "lite":
+            root = Path(game.data) if game.data else PROJECT / "kiln-out"
+            self.cfg_path = root / "wowee.cfg"
+            if not self.cfg_path.is_file():
+                tpl = PROJECT / "android-combo/psp/wowee.cfg"
+                if tpl.is_file():
+                    self.cfg_path.parent.mkdir(parents=True, exist_ok=True)
+                    self.cfg_path.write_bytes(tpl.read_bytes())
+            v = _read_kv(self.cfg_path)
+            self._line(form, "server", "Сервер (realmlist)", v.get("server", ""))
+            self._line(form, "port", "Порт", v.get("port", "3724"))
+            self._spin(form, "brightness", "Яркость, %", 50, 150, v.get("brightness", "115"))
+            self._spin(form, "m2view", "Объекты и деревья, ярд", 100, 800, v.get("m2view", "800"))
+            self._spin(form, "npcview", "NPC, ярд", 50, 800, v.get("npcview", "800"))
+            self._spin(form, "playerview", "Игроки, ярд", 30, 800, v.get("playerview", "800"))
+            self._spin(form, "sharpdist", "Чёткая земля, ярд", 30, 800, v.get("sharpdist", "800"))
+            self._combo(form, "framecap", "Кадры", ["30", "60"], v.get("framecap", "60"))
+            for key, text in (("classicfog", "Классический туман"), ("weather", "Погода"),
+                              ("particles", "Частицы и эффекты"), ("ffxglow", "Свечение"),
+                              ("minimappoi", "Метки заданий на миникарте")):
+                self._check(form, key, text, v.get(key, "0" if key == "classicfog" else "1"))
+        elif game.key == "wow":
+            cfgroot = Path(os.environ.get("WOWEE_CONFIG_ROOT",
+                            Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "blizz4a-launcher/wowee"))
+            self.cfg_path = cfgroot / "settings.cfg"
+            v = _read_kv(self.cfg_path)
+            self._spin(form, "brightness", "Яркость / гамма (50 = оригинал)", 0, 100, v.get("brightness", "60"))
+            self._spin(form, "view_distance", "Дальность прорисовки, ярд", 400, 2400, v.get("view_distance", "700"))
+            self._spin(form, "environment_detail", "Детализация, %", 50, 150, v.get("environment_detail", "100"))
+            self._spin(form, "particle_density", "Частицы, %", 10, 100, v.get("particle_density", "50"))
+            self._spin(form, "ground_clutter_density", "Трава, %", 0, 100, v.get("ground_clutter_density", "0"))
+            self._combo(form, "texture_filtering", "Фильтрация", ["Билинейная", "Трилинейная", "Aniso 4x", "Aniso 8x", "Aniso 16x"], v.get("texture_filtering", "2"))
+            for key, text in (("shadows", "Тени"), ("water_refraction", "Отражения в воде"),
+                              ("normal_mapping", "Рельефные текстуры"), ("weather_detail", "Погода"),
+                              ("vsync", "Вертикальная синхронизация")):
+                self._check(form, key, text, v.get(key, "0" if key in ("shadows", "water_refraction", "normal_mapping") else "1"))
+        elif game.key == "wc3":
+            cfgroot = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "warcraft-3"
+            self.cfg_path = cfgroot / "config.cfg"
+            v = _read_kv(self.cfg_path) if self.cfg_path.is_file() else {}
+            self._spin(form, "wc3_camera_default_distance", "Приближение по умолчанию", 700, 3000, v.get("wc3_camera_default_distance", "1200"))
+            self._spin(form, "wc3_camera_max_distance", "Максимальный зум", 3000, 7000, v.get("wc3_camera_max_distance", "5000"))
+            self._combo(form, "ui_canvas_policy", "Интерфейс", ["Авто", "Растянуть", "Широкий", "4:3 по центру"], v.get("ui_canvas_policy", "2"))
+        else:
+            note = QLabel("У этой игры нет отдельных настроек в лаунчере. Графика и управление — в самой игре.")
+            note.setWordWrap(True); note.setObjectName("body")
+            outer.addWidget(note)
+
+        if self.cfg_path is not None:
+            scroll = QScrollArea(); scroll.setWidgetResizable(True); scroll.setFrameShape(QFrame.NoFrame)
+            holder = QWidget(); holder.setLayout(form); scroll.setWidget(holder)
+            outer.addWidget(scroll, 1)
+        else:
+            outer.addStretch(1)
+
+        box = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
+        box.accepted.connect(self.save); box.rejected.connect(self.reject)
+        outer.addWidget(box)
+
+    def _line(self, form, key, label, value):
+        w = QLineEdit(str(value)); form.addRow(label, w); self.widgets[key] = w
+    def _spin(self, form, key, label, lo, hi, value):
+        w = QSpinBox(); w.setRange(lo, hi); w.setValue(int(float(value))); form.addRow(label, w); self.widgets[key] = w
+    def _combo(self, form, key, label, values, value):
+        w = QComboBox(); w.addItems(values)
+        text = str(value)
+        if text in values:
+            w.setCurrentIndex(values.index(text))
+        else:
+            try: w.setCurrentIndex(int(float(value)))
+            except Exception: pass
+        form.addRow(label, w); self.widgets[key] = w
+    def _check(self, form, key, label, value):
+        w = QCheckBox(); w.setChecked(str(value) not in ("0", "false", "False", "")); form.addRow(label, w); self.widgets[key] = w
+
+    def save(self):
+        if self.cfg_path is None:
+            self.accept(); return
+        values = {}
+        for key, w in self.widgets.items():
+            if isinstance(w, QLineEdit): values[key] = w.text().strip()
+            elif isinstance(w, QSpinBox): values[key] = str(w.value())
+            elif isinstance(w, QCheckBox): values[key] = "1" if w.isChecked() else "0"
+            elif isinstance(w, QComboBox):
+                values[key] = w.currentText() if key == "framecap" else str(w.currentIndex())
+        if self.game.key == "lite":
+            values.update({"graphicspreset": "4", "adaptive30": "0", "npcmax": "64", "cfgver": "1",
+                           "spellfx": values.get("particles", "1")})
+        _write_kv(self.cfg_path, values)
+        self.accept()
 
 
 class GameDetail(QWidget):
@@ -270,11 +423,19 @@ class GameDetail(QWidget):
             d.setWordWrap(True); d.setTextInteractionFlags(Qt.TextSelectableByMouse); il.addWidget(d)
         outer.addWidget(info)
 
+        if game.key == "lite":
+            ctl = QLabel("ПК-управление: WASD/стрелки — движение, X/Space — подтвердить, C/Backspace — назад, "
+                         "Z/V — Square/Triangle, Q/E — L/R, Enter — Start, Tab — Select, Esc — меню; "
+                         "правая кнопка мыши — камера, левая — подтвердить.")
+            ctl.setObjectName("tiny"); ctl.setWordWrap(True); outer.addWidget(ctl)
+
         row = QHBoxLayout(); row.setSpacing(8)
-        play = QPushButton("Играть"); play.setObjectName("playSmall")
-        play.setEnabled(bool(game.binary) and not game.coming_soon)
-        play.clicked.connect(self.do_play)
-        row.addWidget(play)
+        self.play = QPushButton("Играть"); self.play.setObjectName("playSmall")
+        self.play.clicked.connect(self.do_play)
+        row.addWidget(self.play)
+        self.stop = QPushButton("Стоп"); self.stop.setObjectName("ghostSmall")
+        self.stop.clicked.connect(self.do_stop)
+        row.addWidget(self.stop)
         edit = QPushButton("Настроить"); edit.setObjectName("ghostSmall")
         edit.clicked.connect(lambda: self.window().edit_game(game))
         row.addWidget(edit)
@@ -286,6 +447,18 @@ class GameDetail(QWidget):
         msg = launch(self.game)
         if hasattr(self.window(), "toast"):
             self.window().toast(msg)
+        self.refresh()
+
+    def do_stop(self):
+        if hasattr(self.window(), "stop_game"):
+            self.window().stop_game(self.game)
+        self.refresh()
+
+    def refresh(self):
+        running = self.game.proc is not None and self.game.proc.poll() is None
+        self.play.setEnabled(bool(self.game.binary) and not self.game.coming_soon)
+        self.play.setText("Запущено" if running else "Играть")
+        self.stop.setEnabled(running)
 
 
 class Launcher(QMainWindow):
@@ -332,6 +505,8 @@ class Launcher(QMainWindow):
 
         self.setStyleSheet(STYLE)
         self._activate(0)
+        self.tick = QTimer(self); self.tick.timeout.connect(self._tick); self.tick.start(1000)
+        self.convert_proc = None; self.convert_game = None
 
     # ---------------------------------------------------------------- chrome
     def _titlebar(self) -> QWidget:
@@ -433,7 +608,10 @@ class Launcher(QMainWindow):
             box = QFrame(); box.setObjectName("card")
             bl = QVBoxLayout(box); bl.setContentsMargins(16, 14, 16, 14); bl.setSpacing(7)
             t = QLabel(g.name); t.setObjectName("cardTitle"); bl.addWidget(t)
-            for label, attr in (("Бинарник", "binary"), ("Данные", "data")):
+            attrs = [("Бинарник", "binary"), ("Данные", "data")]
+            if g.key in ("wow", "lite"):
+                attrs.append(("Клиент", "client"))
+            for label, attr in attrs:
                 row = QHBoxLayout(); row.setSpacing(8)
                 lab = QLabel(label); lab.setObjectName("tiny"); lab.setFixedWidth(74)
                 row.addWidget(lab)
@@ -446,6 +624,28 @@ class Launcher(QMainWindow):
                 row.addWidget(btn)
                 bl.addLayout(row)
             lay.addWidget(box)
+
+        conv = QFrame(); conv.setObjectName("card")
+        cl = QVBoxLayout(conv); cl.setContentsMargins(16, 14, 16, 14); cl.setSpacing(7)
+        ct = QLabel("Подготовка данных (конвертация)"); ct.setObjectName("cardTitle"); cl.addWidget(ct)
+        cn = QLabel("WoW: распаковать клиент в формат движка. WoW Lite: собрать данные Kiln для PSP-порта. "
+                    "Warcraft III, Diablo и Diablo II читают MPQ напрямую — конвертация не нужна.")
+        cn.setObjectName("tiny"); cn.setWordWrap(True); cl.addWidget(cn)
+        for g, label in ((self.games[0], "WoW: папка Data клиента"), (self.games[1], "WoW Lite: папка клиента (Wow.exe + Data)")):
+            r = QHBoxLayout(); r.setSpacing(8)
+            lab = QLabel(label); lab.setObjectName("tiny"); lab.setFixedWidth(230); r.addWidget(lab)
+            e = QLineEdit(g.client); e.setObjectName("path")
+            e.textChanged.connect(lambda text, g=g: setattr(g, "client", text))
+            self.settings_edits[(g.key, "client")] = e
+            r.addWidget(e, 1)
+            b = QPushButton("…"); b.setObjectName("ghostSmall"); b.setFixedWidth(38)
+            b.clicked.connect(lambda _=False, g=g: self._pick(g, "client"))
+            r.addWidget(b)
+            go = QPushButton("Конвертировать"); go.setObjectName("ghostSmall")
+            go.clicked.connect(lambda _=False, g=g: self.run_converter(g))
+            r.addWidget(go)
+            cl.addLayout(r)
+        lay.addWidget(conv)
 
         row = QHBoxLayout()
         save = QPushButton("Сохранить"); save.setObjectName("playSmall")
@@ -492,9 +692,64 @@ class Launcher(QMainWindow):
         self._save()
         self._reload_settings()
 
+    def _tick(self):
+        for c in self.cards.values():
+            c.refresh()
+        for d in getattr(self, "details", {}).values():
+            d.refresh()
+        if self.convert_proc is not None and self.convert_proc.poll() is not None:
+            rc = self.convert_proc.returncode
+            name = self.convert_game.name if self.convert_game else "данные"
+            self.convert_proc = None; self.convert_game = None
+            self.toast(("Конвертация завершена: " if rc == 0 else "Конвертация с ошибкой: ") + name + f" (код {rc})")
+
+    def stop_game(self, g: Game):
+        p = g.proc
+        if p is not None and p.poll() is None:
+            p.terminate()
+            try:
+                p.wait(timeout=4)
+            except Exception:
+                p.kill()
+            self.toast(f"{g.name}: закрыто")
+        g.proc = None
+
     def edit_game(self, g: Game):
-        self._activate(7)
-        self.toast(f"Укажите пути для {g.name}")
+        dlg = GameSettings(self, g)
+        if dlg.exec_() == dlg.Accepted:
+            save_config(self.games, self.raw)
+            self.toast(f"Настройки {g.name} сохранены")
+
+    def run_converter(self, g: Game):
+        if self.convert_proc is not None and self.convert_proc.poll() is None:
+            self.toast("Конвертация уже идёт")
+            return
+        logdir = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "blizz4a-launcher"
+        logdir.mkdir(parents=True, exist_ok=True)
+        log = open(logdir / ("convert-" + g.key + ".log"), "wb")
+        try:
+            if g.key == "wow":
+                if not g.client or not Path(g.client).is_dir():
+                    self.toast("Укажите папку Data клиента WoW"); log.close(); return
+                cmd = ["bash", str(PROJECT / "src/extract_assets.sh"), g.client]
+                cwd = PROJECT / "src"
+            elif g.key == "lite":
+                if not g.client or not Path(g.client).is_dir():
+                    self.toast("Укажите папку клиента WoW (с Wow.exe и Data)"); log.close(); return
+                cmd = ["python3", str(PROJECT / "kiln/kiln.py"), "--game", g.client, "--out", g.data,
+                       "--locales", "none", "--fast-models", "--tools", str(PROJECT / "kiln/build"),
+                       "--jobs", "4", "--json"]
+                cwd = PROJECT / "kiln"
+            else:
+                self.toast("Этой игре конвертация не нужна"); log.close(); return
+            self.convert_proc = subprocess.Popen(cmd, cwd=str(cwd), stdout=log, stderr=subprocess.STDOUT,
+                                                 start_new_session=True)
+            self.convert_game = g
+            self.toast(f"Конвертация запущена: {g.name}. Лог: {log.name}")
+        except Exception as e:
+            self.toast("Не удалось запустить конвертацию: " + str(e))
+        finally:
+            log.close()
 
     def toast(self, text: str):
         self.status.setText(text)
