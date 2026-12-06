@@ -111,8 +111,10 @@ public class GameActivity extends SDLActivity {
             /* TEMP: log one line per tap decision into logcat so the launcher's log zip
              * shows why a tap became left/right; remove after the phone report is fixed. */
             "+set", "cl_touch_debug", "1",
-            /* The original 4:3 HUD centred on the widescreen, as it was before the UI experiment. */
-            "+set", "ui_canvas_policy", "3"));
+            /* Phone comfort: a closer default camera (the hero is readable) and the wide
+             * canvas instead of a small 4:3 island in the middle of a phone screen. */
+            "+set", "wc3_camera_default_distance", "1200",
+            "+set", "ui_canvas_policy", "2"));
         if (smoke) {
             args.set(1, new File(cache, "engine-smoke").getAbsolutePath());
             args.addAll(Arrays.asList("+dedicated", "1", "+test", "wc3_smoke.*"));
