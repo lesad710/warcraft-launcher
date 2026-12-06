@@ -515,7 +515,7 @@ public class SettingsActivity extends Activity {
         final CheckBox weather = check(g, "Погода", intOf(v, "weather", 1) != 0);
         final CheckBox particles = check(g, "Частицы и эффекты заклинаний", intOf(v, "particles", 1) != 0);
         final CheckBox glow = check(g, "Свечение", intOf(v, "ffxglow", 1) != 0);
-        final SeekBar bright = slider(g, "Яркость", 50, 150, 5, intOf(v, "brightness", 100), "%");
+        final SeekBar bright = slider(g, "Яркость", 50, 150, 5, intOf(v, "brightness", 115), "%");
         final CheckBox questPoi = check(g, "Метки заданий на миникарте", intOf(v, "minimappoi", 1) != 0);
 
         LinearLayout t = section("Экранное управление");

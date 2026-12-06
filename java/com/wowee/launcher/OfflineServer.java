@@ -135,8 +135,31 @@ public final class OfflineServer {
     String lanAddress() {
         String saved = prefs.getString("offline_lan_ip", "");
         String ip = saved != null ? saved.trim() : "";
-        if (ip.matches("(?:[0-9]{1,3}\\.){3}[0-9]{1,3}")) return ip;
-        return localIp();
+        String active = localIp();
+        if (ip.matches("(?:[0-9]{1,3}\\.){3}[0-9]{1,3}")) {
+            /* A saved Wi-Fi address stays valid only while that interface is up.
+             * On mobile data the phone gets a different address; advertising the
+             * old one made the client connect nowhere (and the realm vanished). */
+            if (ip.equals(active) || !isLocalAddress(ip)) return ip;
+        }
+        return active;
+    }
+
+    /** True when this IPv4 address is currently assigned to one of the phone's interfaces. */
+    private static boolean isLocalAddress(String ip) {
+        try {
+            java.util.Enumeration<java.net.NetworkInterface> nifs = java.net.NetworkInterface.getNetworkInterfaces();
+            while (nifs != null && nifs.hasMoreElements()) {
+                java.net.NetworkInterface nif = nifs.nextElement();
+                if (!nif.isUp()) continue;
+                java.util.Enumeration<java.net.InetAddress> addrs = nif.getInetAddresses();
+                while (addrs.hasMoreElements()) {
+                    if (ip.equals(addrs.nextElement().getHostAddress())) return true;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 
     private static String localIp() {

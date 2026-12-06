@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Blizz4A
+Comment=WoW, WoW Lite, Warcraft III, Diablo and Diablo II in one launcher
+Exec=@DIR@/run.sh
+Icon=@DIR@/icon.svg
+Terminal=false
+Categories=Game;
+StartupWMClass=Blizz4A
