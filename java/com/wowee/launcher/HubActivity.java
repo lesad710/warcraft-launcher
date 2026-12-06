@@ -56,7 +56,7 @@ import java.util.regex.Pattern;
 public class HubActivity extends Activity {
 
     private static final int GOLD = 0xFFE0BC66, PAPER = 0xFFEDE6D6, DIM = 0xFF9A958A, BG = 0xFF101216;
-    private static final int TAB_FULL = 0, TAB_LIGHT = 1, TAB_WC3 = 2, TAB_D1 = 3, TAB_D2 = 4, NTABS = 5;
+    private static final int TAB_FULL = 0, TAB_LIGHT = 1, TAB_WC3 = 2, TAB_D1 = 3, TAB_D2 = 4, TAB_SC2 = 5, NTABS = 6;
     private static final Pattern PROGRESS = Pattern.compile("Extracted (\\d+) / (\\d+) files");
     private static final Pattern EXTRACT_SUMMARY =
         Pattern.compile("Extracted (\\d+) / (\\d+) files \\((\\d+) ok, (\\d+) skipped, (\\d+) failed");
@@ -1060,15 +1060,25 @@ public class HubActivity extends Activity {
             + "Синематики играют в самой игре из MPQ-архивов.", 13, DIM, false);
         col[1].addView(d2hint, spaced(14));
 
+        // ---- StarCraft II (support is in development; keep the tab visible)
+        Page sc2 = pages[TAB_SC2] = page("StarCraft II", "Поддержка в разработке", col);
+        LinearLayout sc2card = card("Скоро", null);
+        TextView sc2note = label("Поддержка StarCraft II появится в следующих сборках: движок уже умеет карты SC2, "
+            + "но клиенту нужны данные игры и отдельная подготовка. Пока вкладка — только анонс.\n\n"
+            + "Для игры понадобится официальный клиент StarCraft II с Battle.net (он бесплатный).", 14, DIM, false);
+        sc2note.setLineSpacing(dp(2), 1f);
+        sc2card.addView(sc2note);
+        col[0].addView(sc2card, spaced(18));
+
         // ---- the pages above a bottom tab bar
         android.widget.FrameLayout content = new android.widget.FrameLayout(this);
         for (Page p : pages) content.addView(p.scroll);
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setBackgroundColor(0xFF16191F);
-        String[] tabs = {"WoW", "WoW Lite", "Warcraft III", "Diablo", "Diablo II"};
+        String[] tabs = {"WoW", "WoW Lite", "Warcraft III", "Diablo", "Diablo II", "StarCraft II"};
         for (int i = 0; i < NTABS; i++) {
-            TextView t = label(tabs[i], 16, DIM, false);
+            TextView t = label(tabs[i], NTABS > 5 ? 13 : 16, DIM, false);
             t.setGravity(Gravity.CENTER);
             t.setPadding(0, dp(12), 0, dp(12));
             final int index = i;

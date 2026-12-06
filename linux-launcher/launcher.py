@@ -43,6 +43,7 @@ class Game:
     chips: list[str] = field(default_factory=list)
     binary: str = ""
     data: str = ""
+    coming_soon: bool = False
 
 
 def default_games() -> list[Game]:
@@ -77,6 +78,9 @@ def default_games() -> list[Game]:
              [PROJECT / "d2recomp/build/d2recomp"],
              [PROJECT / "diablo_files"],
              ["LoD", "рекомпиляция", "моды"]),
+        Game("sc2", "StarCraft II", "в разработке",
+             "Поддержка StarCraft II появится в следующих сборках. Понадобится официальный клиент с Battle.net.",
+             "S2", ("#1d3a5c", "#0b1524"), [], [], ["скоро", "карты SC2"], coming_soon=True),
     ]
 
 
@@ -103,6 +107,8 @@ def save_config(games: list[Game], raw: dict) -> None:
 
 
 def state_of(g: Game) -> tuple[str, str]:
+    if g.coming_soon:
+        return "в разработке", "#7aa7ff"
     if not g.binary or not Path(g.binary).is_file():
         return "не собрано", RED
     if g.key == "d1" and not (g.data and any(p.name.lower() == "diabdat.mpq" for p in Path(g.data).glob("*"))):
@@ -113,6 +119,8 @@ def state_of(g: Game) -> tuple[str, str]:
 
 
 def launch(g: Game) -> str:
+    if g.coming_soon:
+        return "StarCraft II — поддержка в разработке"
     if not g.binary or not Path(g.binary).is_file():
         return "Бинарник не найден. Укажите путь в настройках."
     binary = Path(g.binary)
@@ -183,9 +191,6 @@ class Card(QFrame):
         top.addWidget(self.state)
         lay.addLayout(top)
 
-        desc = QLabel(game.blurb); desc.setWordWrap(True); desc.setObjectName("body")
-        lay.addWidget(desc)
-
         self.detail = QLabel(); self.detail.setObjectName("tiny"); self.detail.setWordWrap(True)
         self.detail.setMinimumWidth(0); self.detail.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         lay.addWidget(self.detail)
@@ -206,8 +211,11 @@ class Card(QFrame):
         self.state.setText(status.upper())
         self.state.setStyleSheet("color:%s;background:rgba(255,255,255,0.04);border:1px solid %s;"
                                  "border-radius:9px;padding:3px 8px;font-size:10px;font-weight:700;" % (color, color))
-        self.detail.setText((self.game.binary or "бинарник не найден") + "\n" + (self.game.data or "папка данных не выбрана"))
-        self.play.setEnabled(bool(self.game.binary))
+        if self.game.coming_soon:
+            self.detail.setText("Поддержка появится в следующих сборках. Нужен клиент StarCraft II с Battle.net.")
+        else:
+            self.detail.setText((self.game.binary or "бинарник не найден") + "\n" + (self.game.data or "папка данных не выбрана"))
+        self.play.setEnabled(bool(self.game.binary) and not self.game.coming_soon)
 
     def do_play(self):
         msg = launch(self.game)
@@ -221,11 +229,71 @@ class Card(QFrame):
             win.edit_game(self.game)
 
 
+
+class GameDetail(QWidget):
+    """A full page for one game, shown when its name is clicked in the sidebar."""
+    def __init__(self, game: Game, parent=None):
+        super().__init__(parent)
+        self.game = game
+        outer = QVBoxLayout(self); outer.setContentsMargins(28, 22, 28, 26); outer.setSpacing(14)
+        back = QPushButton("←  Библиотека"); back.setObjectName("ghostSmall")
+        back.setFixedWidth(150)
+        back.clicked.connect(lambda: self.window()._activate(0))
+        outer.addWidget(back, 0, Qt.AlignLeft)
+
+        hero = QFrame(); hero.setObjectName("hero")
+        hero.setStyleSheet("QFrame#hero{background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 %s,stop:1 %s);"
+                           "border:1px solid #2a3040;border-radius:16px;}" % game.colors)
+        hl = QVBoxLayout(hero); hl.setContentsMargins(28, 24, 28, 24); hl.setSpacing(6)
+        mark = QLabel(game.initial); mark.setObjectName("heroMark")
+        hl.addWidget(mark)
+        title = QLabel(game.name); title.setObjectName("heroTitle"); hl.addWidget(title)
+        sub = QLabel(game.subtitle); sub.setObjectName("heroSub"); hl.addWidget(sub)
+        hl.addSpacing(10)
+        status, color = state_of(game)
+        chip = QLabel(status.upper()); chip.setObjectName("chip")
+        chip.setStyleSheet("color:%s;background:rgba(0,0,0,0.25);border:1px solid %s;"
+                           "border-radius:9px;padding:4px 9px;font-size:10px;font-weight:700;" % (color, color))
+        hl.addWidget(chip, 0, Qt.AlignLeft)
+        outer.addWidget(hero)
+
+        info = QFrame(); info.setObjectName("card")
+        il = QVBoxLayout(info); il.setContentsMargins(18, 16, 18, 16); il.setSpacing(6)
+        if game.coming_soon:
+            note = QLabel("Поддержка StarCraft II появится в следующих сборках. Понадобится официальный клиент "
+                          "StarCraft II с Battle.net (он бесплатный).")
+            note.setObjectName("body"); note.setWordWrap(True); il.addWidget(note)
+        else:
+            b = QLabel("Бинарник: " + (game.binary or "не найден")); b.setObjectName("tiny")
+            b.setWordWrap(True); b.setTextInteractionFlags(Qt.TextSelectableByMouse); il.addWidget(b)
+            d = QLabel("Данные: " + (game.data or "папка не выбрана")); d.setObjectName("tiny")
+            d.setWordWrap(True); d.setTextInteractionFlags(Qt.TextSelectableByMouse); il.addWidget(d)
+        outer.addWidget(info)
+
+        row = QHBoxLayout(); row.setSpacing(8)
+        play = QPushButton("Играть"); play.setObjectName("playSmall")
+        play.setEnabled(bool(game.binary) and not game.coming_soon)
+        play.clicked.connect(self.do_play)
+        row.addWidget(play)
+        edit = QPushButton("Настроить"); edit.setObjectName("ghostSmall")
+        edit.clicked.connect(lambda: self.window().edit_game(game))
+        row.addWidget(edit)
+        row.addStretch(1)
+        outer.addLayout(row)
+        outer.addStretch(1)
+
+    def do_play(self):
+        msg = launch(self.game)
+        if hasattr(self.window(), "toast"):
+            self.window().toast(msg)
+
+
 class Launcher(QMainWindow):
     def __init__(self):
         super().__init__()
         self.games, self.raw = load_config()
         self.cards: dict[str, Card] = {}
+        self.settings_edits: dict[tuple[str, str], QLineEdit] = {}
         self.setWindowTitle("Blizz4A")
         self.setMinimumSize(1060, 660)
         self.resize(1240, 760)
@@ -253,6 +321,9 @@ class Launcher(QMainWindow):
         self.pages.addWidget(self.home)
         self.settings = self._settings_page()
         self.pages.addWidget(self.settings)
+        self.details: dict[str, GameDetail] = {}
+        for g in self.games:
+            d = GameDetail(g); self.details[g.key] = d; self.pages.addWidget(d)
 
         self.status = QLabel("Готово")
         self.status.setObjectName("footer")
@@ -303,8 +374,8 @@ class Launcher(QMainWindow):
         lay.addSpacing(18)
 
         self.nav_buttons: list[QPushButton] = []
-        labels = [("WoW", 0), ("WoW Lite", 0), ("Warcraft III", 0), ("Diablo", 0), ("Diablo II", 0), ("Настройки", 1)]
-        for i, (text, page) in enumerate(labels):
+        labels = ["Библиотека", "WoW", "WoW Lite", "Warcraft III", "Diablo", "Diablo II", "StarCraft II", "Настройки"]
+        for i, text in enumerate(labels):
             b = QPushButton(text); b.setObjectName("nav"); b.setCheckable(True)
             b.clicked.connect(lambda _=False, idx=i: self._activate(idx))
             lay.addWidget(b); self.nav_buttons.append(b)
@@ -314,13 +385,16 @@ class Launcher(QMainWindow):
         return side
 
     def _activate(self, idx: int):
-        page = 1 if idx == 5 else 0
+        # 0 library, 1..6 games, 7 settings; stack: 0 home, 1 settings, 2.. details
+        if idx == 0:
+            page = 0
+        elif idx == 7:
+            page = 1
+        else:
+            page = 1 + idx
         self.pages.setCurrentIndex(page)
         for i, b in enumerate(self.nav_buttons):
             b.setChecked(i == idx)
-        if page == 0 and idx < 5:
-            card = list(self.cards.values())[idx]
-            card.play.setFocus()
         self.current = idx
 
     # ---------------------------------------------------------------- home
@@ -365,6 +439,7 @@ class Launcher(QMainWindow):
                 row.addWidget(lab)
                 edit = QLineEdit(getattr(g, attr)); edit.setObjectName("path")
                 edit.textChanged.connect(lambda text, g=g, attr=attr: setattr(g, attr, text))
+                self.settings_edits[(g.key, attr)] = edit
                 row.addWidget(edit, 1)
                 btn = QPushButton("…"); btn.setObjectName("ghostSmall"); btn.setFixedWidth(38)
                 btn.clicked.connect(lambda _=False, g=g, attr=attr: self._pick(g, attr))
@@ -398,12 +473,11 @@ class Launcher(QMainWindow):
                 c.refresh()
 
     def _reload_settings(self):
-        # Rebuild the settings page so the line edits show the new values.
-        old = self.settings
-        self.settings = self._settings_page()
-        self.pages.insertWidget(1, self.settings)
-        self.pages.removeWidget(old)
-        old.deleteLater()
+        for g in self.games:
+            for attr in ("binary", "data"):
+                w = self.settings_edits.get((g.key, attr))
+                if w is not None:
+                    w.setText(getattr(g, attr))
 
     def _save(self):
         save_config(self.games, self.raw)
@@ -419,7 +493,7 @@ class Launcher(QMainWindow):
         self._reload_settings()
 
     def edit_game(self, g: Game):
-        self._activate(5)
+        self._activate(7)
         self.toast(f"Укажите пути для {g.name}")
 
     def toast(self, text: str):
@@ -456,6 +530,9 @@ QLabel#body {{ color: #b9b3a6; font-size: 12px; line-height: 1.45; }}
 QLabel#tiny {{ color: #7d786c; font-size: 10px; }}
 QLabel#chip {{ font-size: 10px; font-weight: 700; }}
 QLabel#cardTitle {{ font-size: 15px; font-weight: 700; }}
+QLabel#heroMark {{ font-size: 68px; font-weight: 900; color: rgba(255,255,255,0.14); }}
+QLabel#heroTitle {{ font-size: 34px; font-weight: 800; }}
+QLabel#heroSub {{ color: #d8d1c2; font-size: 14px; }}
 QPushButton#playSmall {{ background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 {GOLD}, stop:1 #b8873a);
     color: #171006; border: none; border-radius: 9px; padding: 8px 18px; font-weight: 800; font-size: 12px; }}
 QPushButton#playSmall:hover {{ background: #e6bd6b; }}
